@@ -1,0 +1,86 @@
+import { Suspense, lazy, useEffect, type ReactNode } from 'react';
+import { useOutletContext } from 'react-router-dom';
+import type { AppShellContext } from '@/components/layout/AppShell';
+import { AboutSection } from '@/components/sections/AboutSection';
+
+const ProjectsSection = lazy(() =>
+  import('@/components/sections/ProjectsSection').then((m) => ({
+    default: m.ProjectsSection,
+  })),
+);
+const ArsenalSection = lazy(() =>
+  import('@/components/sections/ArsenalSection').then((m) => ({
+    default: m.ArsenalSection,
+  })),
+);
+const ActivitySection = lazy(() =>
+  import('@/components/sections/ActivitySection').then((m) => ({
+    default: m.ActivitySection,
+  })),
+);
+const ContactSection = lazy(() =>
+  import('@/components/sections/ContactSection').then((m) => ({
+    default: m.ContactSection,
+  })),
+);
+
+function LazyMountNotifier({
+  onMount,
+  children,
+}: {
+  onMount: () => void;
+  children: ReactNode;
+}) {
+  useEffect(() => {
+    onMount();
+  }, [onMount]);
+  return <>{children}</>;
+}
+
+function SectionFallback({ id, label }: { id: string; label: string }) {
+  return (
+    <section
+      id={id}
+      aria-label={label}
+      className="py-gutter-2xl md:py-section border-t border-outline-variant scroll-mt-24"
+    >
+      <div className="h-48 bg-surface-container border border-outline-variant animate-skeleton" />
+    </section>
+  );
+}
+
+/** Cohesive single-page scrolling OPERATOR portfolio experience. */
+export function PortfolioPage() {
+  const { scrollToSection, notifyLayoutSettled, bootDone } =
+    useOutletContext<AppShellContext>();
+
+  return (
+    <div className="flex flex-col">
+      <AboutSection onNavigateSection={scrollToSection} bootDone={bootDone} />
+
+      <Suspense fallback={<SectionFallback id="projects" label="Loading repositories" />}>
+        <LazyMountNotifier onMount={notifyLayoutSettled}>
+          <ProjectsSection onLayoutChange={notifyLayoutSettled} />
+        </LazyMountNotifier>
+      </Suspense>
+
+      <Suspense fallback={<SectionFallback id="arsenal" label="Loading arsenal" />}>
+        <LazyMountNotifier onMount={notifyLayoutSettled}>
+          <ArsenalSection />
+        </LazyMountNotifier>
+      </Suspense>
+
+      <Suspense fallback={<SectionFallback id="activity" label="Loading activity log" />}>
+        <LazyMountNotifier onMount={notifyLayoutSettled}>
+          <ActivitySection onNavigateSection={scrollToSection} />
+        </LazyMountNotifier>
+      </Suspense>
+
+      <Suspense fallback={<SectionFallback id="contact" label="Loading contact terminal" />}>
+        <LazyMountNotifier onMount={notifyLayoutSettled}>
+          <ContactSection />
+        </LazyMountNotifier>
+      </Suspense>
+    </div>
+  );
+}

@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATOR — 03 Technical Arsenal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101110',
+        'on-background': '#E8E9E3',
+        'surface': '#101110',
+        'on-surface': '#E8E9E3',
+        'surface-container': '#1B1C1B',
+        'on-surface-container': '#E8E9E3',
+        'surface-container-high': '#30312F',
+        'on-surface-container-high': '#E8E9E3',
+        'acid-lime': '#B7F36B',
+        'on-acid-lime': '#102000',
+        'acid-lime-muted': '#1F3700',
+        'on-acid-lime-muted': '#D3FF99',
+        'secondary-text': '#858A82',
+        'muted-text': '#A8ADA4',
+        'outline': '#464745',
+        'outline-variant': '#30312F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '72px',
+        'page-margin': '24px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="4c7cd445838b5277===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .soc-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(48, 49, 47, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 49, 47, 0.24) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .soc-ambient-bg {
+      background-image:
+        radial-gradient(60% 50% at 15% 18%, rgba(31, 55, 0, 0.24) 0%, transparent 70%),
+        radial-gradient(50% 45% at 85% 80%, rgba(183, 243, 107, 0.038) 0%, transparent 72%),
+        radial-gradient(45% 45% at 50% 50%, rgba(31, 55, 0, 0.10) 0%, transparent 75%);
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-160px); opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translateY(105vh); opacity: 0; }
+    }
+    .soc-scanline {
+      height: 140px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(183, 243, 107, 0.012) 55%, rgba(183, 243, 107, 0.04) 98%, rgba(183, 243, 107, 0.075) 100%);
+      animation: scanSweep 19s linear infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .animate-status-dot { animation: statusPulse 2.6s cubic-bezier(0.2, 0, 0, 1) infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .soc-scanline { animation: none !important; display: none !important; }
+      .animate-status-dot { animation: none !important; }
+    }
+  ">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .soc-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(48, 49, 47, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 49, 47, 0.24) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .soc-ambient-bg {
+      background-image:
+        radial-gradient(60% 50% at 15% 18%, rgba(31, 55, 0, 0.24) 0%, transparent 70%),
+        radial-gradient(50% 45% at 85% 80%, rgba(183, 243, 107, 0.038) 0%, transparent 72%),
+        radial-gradient(45% 45% at 50% 50%, rgba(31, 55, 0, 0.10) 0%, transparent 75%);
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-160px); opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translateY(1075px); opacity: 0; }
+    }
+    .soc-scanline {
+      height: 140px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(183, 243, 107, 0.012) 55%, rgba(183, 243, 107, 0.04) 98%, rgba(183, 243, 107, 0.075) 100%);
+      animation: scanSweep 19s linear infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .animate-status-dot { animation: statusPulse 2.6s cubic-bezier(0.2, 0, 0, 1) infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .soc-scanline { animation: none !important; display: none !important; }
+      .animate-status-dot { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-acid-lime selection:text-on-acid-lime overflow-x-hidden">
+
+  <!-- Fixed Living Background System (scroll-consistent) -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 soc-grid-bg"></div>
+    <div class="absolute inset-0 soc-ambient-bg"></div>
+    <div class="soc-scanline absolute left-0 right-0 top-0"></div>
+    <canvas id="living-network-bg" class="absolute inset-0 w-full h-full block"></canvas>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col justify-between relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Minimal Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-30 pt-gutter-md md:pt-gutter-lg px-page-margin-mobile md:px-page-margin">
+      <div class="max-w-6xl mx-auto flex justify-center">
+        <nav aria-label="Primary navigation" class="w-full md:w-auto bg-surface-container border border-outline-variant rounded-none px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xl">
+          <a href="../homepage/OperatorHomepage.html" class="inline-flex items-center gap-gutter-sm text-on-surface hover:text-acid-lime transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+            <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-background border border-outline rounded-none font-label text-label-md text-acid-lime uppercase">
+              <span data-design-text-token="label-md">SK</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase tracking-wider">OPERATOR</span>
+          </a>
+
+          <ul class="hidden md:flex items-center gap-gutter-lg" role="list">
+            <li>
+              <a href="../homepage/OperatorHomepage.html" class="inline-block relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">About</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="../repositories/RepositoryArchive.html" class="inline-block relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Projects</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="#arsenal-top" aria-current="page" class="inline-block relative py-gutter-xs font-label text-label-md uppercase text-on-surface hover:text-acid-lime transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Arsenal</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-100" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="../activity/ActivityLog.html" class="inline-block relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Activity</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Contact</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-background text-on-surface border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-acid-lime hover:text-acid-lime">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </nav>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="md:hidden max-w-6xl mx-auto mt-gutter-xs bg-surface-container border border-outline-variant rounded-none p-gutter-md">
+        <ul class="flex flex-col gap-gutter-sm" role="list">
+          <li>
+            <a href="../homepage/OperatorHomepage.html" class="block w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">About</span>
+            </a>
+          </li>
+          <li>
+            <a href="../repositories/RepositoryArchive.html" class="block w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="#arsenal-top" aria-current="page" class="block w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-acid-lime border-l-2 border-acid-lime bg-background">
+              <span data-design-text-token="label-lg">Arsenal</span>
+            </a>
+          </li>
+          <li>
+            <a href="../activity/ActivityLog.html" class="block w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Activity</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Contact</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Main Section 03: Technical Arsenal -->
+    <main id="arsenal-top" class="flex-1 px-page-margin-mobile md:px-page-margin py-gutter-2xl md:py-section">
+      <div class="max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Section Introduction -->
+        <section aria-labelledby="arsenal-heading" class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-xl">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-component-id="badge-section" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant rounded-none">
+              <span class="w-2 h-2 rounded-full bg-acid-lime inline-block animate-status-dot" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">03 // ARSENAL</span>
+            </span>
+
+            <span data-component-id="badge-inventory" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs bg-acid-lime-muted border border-outline rounded-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-acid-lime-muted uppercase">WORKBENCH INVENTORY</span>
+            </span>
+          </div>
+
+          <h1 id="arsenal-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase text-balance">TECHNICAL ARSENAL</h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text max-w-prose text-pretty">Tools, technologies, and environments I work with.</p>
+        </section>
+
+        <!-- Asymmetric 12-Col Operator Workbench Layout -->
+        <section aria-label="Arsenal workbench" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 4 cols: Category Index + Live Tool Inspector -->
+          <aside class="lg:col-span-4 flex flex-col gap-gutter-lg lg:sticky lg:top-24">
+            <!-- Category Filter List -->
+            <div class="bg-surface-container border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between pb-gutter-xs border-b border-outline-variant">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">MODULE INDEX</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text uppercase tabular-nums">4 GROUPS</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs" role="group" aria-label="Filter arsenal modules">
+                <button type="button" data-filter="all" class="arsenal-filter w-full px-gutter-sm py-gutter-sm bg-acid-lime text-on-acid-lime border border-acid-lime font-label text-label-md uppercase flex items-center justify-between transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">All Modules</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">17</span>
+                </button>
+                <button type="button" data-filter="languages" class="arsenal-filter w-full px-gutter-sm py-gutter-sm bg-background text-secondary-text border border-outline-variant font-label text-label-md uppercase flex items-center justify-between hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">01 // Languages</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4</span>
+                </button>
+                <button type="button" data-filter="security" class="arsenal-filter w-full px-gutter-sm py-gutter-sm bg-background text-secondary-text border border-outline-variant font-label text-label-md uppercase flex items-center justify-between hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">02 // Security</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">5</span>
+                </button>
+                <button type="button" data-filter="environment" class="arsenal-filter w-full px-gutter-sm py-gutter-sm bg-background text-secondary-text border border-outline-variant font-label text-label-md uppercase flex items-center justify-between hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">03 // Environment</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4</span>
+                </button>
+                <button type="button" data-filter="technologies" class="arsenal-filter w-full px-gutter-sm py-gutter-sm bg-background text-secondary-text border border-outline-variant font-label text-label-md uppercase flex items-center justify-between hover:text-on-surface hover:border-outline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">04 // Technologies</span>
+                  <span data-design-text-token="label-sm" class="text-label-sm tabular-nums">4</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Tool Inspector Panel -->
+            <div class="bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="w-2 h-2 rounded-full bg-acid-lime inline-block" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">TOOL INSPECTOR</span>
+                </div>
+                <span id="inspector-group" data-design-text-token="label-sm" class="font-label text-label-sm text-acid-lime uppercase">LANGUAGES</span>
+              </header>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="inspector-title" data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-on-surface-container">Python</h2>
+                <p id="inspector-note" data-design-text-token="body-md" class="font-body text-body-md text-muted-text text-pretty" aria-live="polite">
+                  Scripting, security automation, backend APIs, and tooling prototypes.
+                </p>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SELECT ANY TILE</span>
+                <span class="material-symbols-outlined text-acid-lime text-body-md" aria-hidden="true">terminal</span>
+              </footer>
+            </div>
+          </aside>
+
+          <!-- Right 8 cols: Four Compact Technical Modules -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+            <!-- MODULE 01: LANGUAGES -->
+            <article data-module="languages" data-component-id="card-arsenal-module" data-component-type="card" data-component-variant="outlined" class="arsenal-module bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-outline">
+              <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 bg-acid-lime inline-block" aria-hidden="true"></span>
+                  <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">01 // LANGUAGES</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">CORE SYNTAX</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <button type="button" data-tool="Python" data-group="LANGUAGES" data-note="Scripting, security automation, backend APIs, and tooling prototypes." class="tool-tile group text-left bg-background border border-acid-lime rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-acid-lime transition-colors duration-state-change">Python</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="C" data-group="LANGUAGES" data-note="Systems programming, memory-level exploration, and Linux utilities." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">C</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="Kotlin" data-group="LANGUAGES" data-note="Structured application development and JVM/Android workflows." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Kotlin</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="JavaScript" data-group="LANGUAGES" data-note="Interactive web interfaces, browser tooling, and Node.js utilities." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">JavaScript</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+              </div>
+            </article>
+
+            <!-- MODULE 02: SECURITY -->
+            <article data-module="security" data-component-id="card-arsenal-module" data-component-type="card" data-component-variant="outlined" class="arsenal-module bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-outline">
+              <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 bg-acid-lime inline-block" aria-hidden="true"></span>
+                  <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">02 // SECURITY</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">ANALYSIS &amp; AUDITING</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <button type="button" data-tool="Burp Suite" data-group="SECURITY" data-note="HTTP traffic interception, request manipulation, and web security testing." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Burp Suite</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="OWASP ZAP" data-group="SECURITY" data-note="Automated and manual web application vulnerability inspection." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">OWASP ZAP</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="Wireshark" data-group="SECURITY" data-note="Packet-level protocol inspection and network flow diagnostics." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Wireshark</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="Nmap" data-group="SECURITY" data-note="Network discovery, port enumeration, and service fingerprinting." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Nmap</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="Linux security tools" data-group="SECURITY" data-note="Host inspection, firewalling, process auditing, and kernel-level diagnostics." class="tool-tile sm:col-span-2 group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Linux security tools</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+              </div>
+            </article>
+
+            <!-- MODULE 03: ENVIRONMENT -->
+            <article data-module="environment" data-component-id="card-arsenal-module" data-component-type="card" data-component-variant="outlined" class="arsenal-module bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-outline">
+              <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 bg-acid-lime inline-block" aria-hidden="true"></span>
+                  <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">03 // ENVIRONMENT</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">WORKSTATION &amp; OPS</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <button type="button" data-tool="Fedora Linux" data-group="ENVIRONMENT" data-note="Primary daily workstation OS, SELinux-enabled environment, and shell workflow." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Fedora Linux</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="Git" data-group="ENVIRONMENT" data-note="Version control, branching discipline, and patch-level code history." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Git</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="GitHub" data-group="ENVIRONMENT" data-note="Remote repository hosting, issue tracking, and open-source collaboration." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">GitHub</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="Docker" data-group="ENVIRONMENT" data-note="Isolated lab containers, reproducible builds, and sandboxed testing." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Docker</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+              </div>
+            </article>
+
+            <!-- MODULE 04: TECHNOLOGIES -->
+            <article data-module="technologies" data-component-id="card-arsenal-module" data-component-type="card" data-component-variant="outlined" class="arsenal-module bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-outline">
+              <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-2 h-2 bg-acid-lime inline-block" aria-hidden="true"></span>
+                  <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">04 // TECHNOLOGIES</h2>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">APPLIED DOMAINS</span>
+              </header>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                <button type="button" data-tool="Godot" data-group="TECHNOLOGIES" data-note="Real-time 2D/3D engine exploration, scene architecture, and simulation loops." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Godot</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="Ollama" data-group="TECHNOLOGIES" data-note="Local LLM inference, offline experimentation, and private model workflows." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">Ollama</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="networking" data-group="TECHNOLOGIES" data-note="TCP/IP fundamentals, routing behavior, DNS, and socket-level mechanics." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">networking</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+
+                <button type="button" data-tool="AI/LLMs" data-group="TECHNOLOGIES" data-note="Structured agent orchestration, prompt tooling, and security workflow assistance." class="tool-tile group text-left bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm transition-colors duration-state-change hover:border-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container group-hover:text-acid-lime transition-colors duration-state-change">AI/LLMs</span>
+                  <span class="tile-dot w-1.5 h-1.5 bg-outline group-hover:bg-acid-lime transition-colors duration-state-change" aria-hidden="true"></span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimal Editorial Footer (Shell Parity) -->
+    <footer class="px-page-margin-mobile md:px-page-margin pb-gutter-lg">
+      <div class="max-w-6xl mx-auto pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SHREESH KULKARNI · OPERATOR WORKSPACE</span>
+        <span id="nav-feedback" data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text uppercase" aria-live="polite">SECTION // ARSENAL</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.arsenal-filter');
+      const modules = document.querySelectorAll('.arsenal-module');
+      const tiles = document.querySelectorAll('.tool-tile');
+      const inspectorGroup = document.getElementById('inspector-group');
+      const inspectorTitle = document.getElementById('inspector-title');
+      const inspectorNote = document.getElementById('inspector-note');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          filters.forEach(function (f) {
+            const active = f === btn;
+            f.className = active
+              ? 'arsenal-filter w-full px-gutter-sm py-gutter-sm bg-acid-lime text-on-acid-lime border border-acid-lime font-label text-label-md uppercase flex items-center justify-between transition-colors duration-state-change'
+              : 'arsenal-filter w-full px-gutter-sm py-gutter-sm bg-background text-secondary-text border border-outline-variant font-label text-label-md uppercase flex items-center justify-between hover:text-on-surface hover:border-outline transition-colors duration-state-change';
+          });
+          modules.forEach(function (mod) {
+            if (target === 'all' || mod.getAttribute('data-module') === target) {
+              mod.removeAttribute('hidden');
+            } else {
+              mod.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      tiles.forEach(function (tile) {
+        tile.addEventListener('click', function () {
+          tiles.forEach(function (t) {
+            t.classList.remove('border-acid-lime');
+            t.classList.add('border-outline-variant');
+            const label = t.querySelector('span:first-child');
+            if (label) {
+              label.classList.remove('text-acid-lime');
+              label.classList.add('text-on-surface-container');
+            }
+            const dot = t.querySelector('.tile-dot');
+            if (dot) {
+              dot.classList.remove('bg-acid-lime');
+              dot.classList.add('bg-outline');
+            }
+          });
+
+          tile.classList.remove('border-outline-variant');
+          tile.classList.add('border-acid-lime');
+          const activeLabel = tile.querySelector('span:first-child');
+          if (activeLabel) {
+            activeLabel.classList.remove('text-on-surface-container');
+            activeLabel.classList.add('text-acid-lime');
+          }
+          const activeDot = tile.querySelector('.tile-dot');
+          if (activeDot) {
+            activeDot.classList.remove('bg-outline');
+            activeDot.classList.add('bg-acid-lime');
+          }
+
+          if (inspectorGroup) inspectorGroup.textContent = tile.getAttribute('data-group');
+          if (inspectorTitle) inspectorTitle.textContent = tile.getAttribute('data-tool');
+          if (inspectorNote) inspectorNote.textContent = tile.getAttribute('data-note');
+        });
+      });
+
+      if (mobileToggle && mobileDrawer && mobileIcon) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+            mobileIcon.textContent = 'close';
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileIcon.textContent = 'menu';
+          }
+        });
+      }
+    })();
+
+    /* Living Background Network Topology */
+    (function () {
+      const canvas = document.getElementById('living-network-bg');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let nodes = [], pulses = [];
+      const pointer = { x: -9999, y: -9999, active: false, normX: 0, normY: 0 };
+      const parallax = { x: 0, y: 0 };
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+      function initNodes() {
+        const count = Math.max(16, Math.min(34, Math.floor((width * height) / 36000)));
+        nodes = []; pulses = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: rand(24, width - 24), y: rand(24, height - 24),
+            vx: rand(-0.07, 0.07), vy: rand(-0.07, 0.07),
+            size: rand(1.4, 2.1), baseAlpha: rand(0.15, 0.28),
+            illumination: 0, illuminationDir: 0,
+            nextFlashAt: performance.now() + rand(1400, 12000),
+            depth: rand(0.4, 1.0)
+          });
+        }
+      }
+      function resize() {
+        width = window.innerWidth || 1280;
+        height = window.innerHeight || 1024;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initNodes();
+      }
+      window.addEventListener('mousemove', function (e) {
+        pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+        pointer.normX = (pointer.x / width - 0.5) * 2;
+        pointer.normY = (pointer.y / height - 0.5) * 2;
+      });
+      window.addEventListener('mouseleave', function () { pointer.active = false; });
+      function spawnPulse() {
+        if (pulses.length >= 3 || nodes.length < 2) return;
+        const aIdx = Math.floor(Math.random() * nodes.length);
+        const a = nodes[aIdx];
+        let bestIdx = -1, bestDist = 185;
+        for (let i = 0; i < nodes.length; i++) {
+          if (i === aIdx) continue;
+          const b = nodes[i];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d > 52 && d < bestDist) { bestDist = d; bestIdx = i; }
+        }
+        if (bestIdx !== -1) pulses.push({ from: aIdx, to: bestIdx, progress: 0, speed: rand(0.003, 0.005) });
+      }
+      let lastPulseTime = performance.now();
+      function frame(now) {
+        ctx.clearRect(0, 0, width, height);
+        const targetPx = pointer.active ? pointer.normX * -6 : 0;
+        const targetPy = pointer.active ? pointer.normY * -6 : 0;
+        parallax.x += (targetPx - parallax.x) * 0.04;
+        parallax.y += (targetPy - parallax.y) * 0.04;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reducedMotion) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 20 || n.x > width - 20) n.vx *= -1;
+            if (n.y < 20 || n.y > height - 20) n.vy *= -1;
+            if (now >= n.nextFlashAt && n.illuminationDir === 0) n.illuminationDir = 1;
+            if (n.illuminationDir === 1) {
+              n.illumination += 0.011;
+              if (n.illumination >= 1) { n.illumination = 1; n.illuminationDir = -1; }
+            } else if (n.illuminationDir === -1) {
+              n.illumination -= 0.007;
+              if (n.illumination <= 0) { n.illumination = 0; n.illuminationDir = 0; n.nextFlashAt = now + rand(4000, 15000); }
+            }
+          }
+        }
+        if (!reducedMotion && now - lastPulseTime > rand(2000, 4000)) { spawnPulse(); lastPulseTime = now; }
+        const maxDist = 175;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i], ax = a.x + parallax.x * a.depth, ay = a.y + parallax.y * a.depth;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j], bx = b.x + parallax.x * b.depth, by = b.y + parallax.y * b.depth;
+            const dist = Math.hypot(ax - bx, ay - by);
+            if (dist < maxDist) {
+              const distFade = 1 - dist / maxDist;
+              let proxBoost = 0;
+              if (pointer.active) {
+                const pd = Math.hypot((ax + bx) * 0.5 - pointer.x, (ay + by) * 0.5 - pointer.y);
+                if (pd < 145) proxBoost = (1 - pd / 145) * 0.18;
+              }
+              const glowBoost = Math.max(a.illumination, b.illumination) * 0.12;
+              ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineWidth = 0.7;
+              ctx.strokeStyle = (proxBoost > 0.04 || glowBoost > 0.04)
+                ? 'rgba(183, 243, 107, ' + (0.07 * distFade + proxBoost + glowBoost).toFixed(3) + ')'
+                : 'rgba(133, 138, 130, ' + (0.11 * distFade).toFixed(3) + ')';
+              ctx.stroke();
+            }
+          }
+        }
+        for (let p = pulses.length - 1; p >= 0; p--) {
+          const pulse = pulses[p]; pulse.progress += pulse.speed;
+          if (pulse.progress >= 1) { pulses.splice(p, 1); continue; }
+          const a = nodes[pulse.from], b = nodes[pulse.to];
+          const px = a.x + parallax.x * a.depth + (b.x + parallax.x * b.depth - (a.x + parallax.x * a.depth)) * pulse.progress;
+          const py = a.y + parallax.y * a.depth + (b.y + parallax.y * b.depth - (a.y + parallax.y * a.depth)) * pulse.progress;
+          ctx.fillStyle = 'rgba(183, 243, 107, ' + (Math.sin(pulse.progress * Math.PI) * 0.45).toFixed(3) + ')';
+          ctx.fillRect(px - 1.2, py - 1.2, 2.4, 2.4);
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          let nx = n.x + parallax.x * n.depth, ny = n.y + parallax.y * n.depth, prox = 0;
+          if (pointer.active) {
+            const pd = Math.hypot(nx - pointer.x, ny - pointer.y);
+            if (pd < 140) { prox = 1 - pd / 140; nx += (pointer.x - nx) * prox * 0.04; ny += (pointer.y - ny) * prox * 0.04; }
+          }
+          const alpha = Math.min(0.75, n.baseAlpha + n.illumination * 0.45 + prox * 0.35);
+          const s = n.size + n.illumination * 0.5 + prox * 0.5;
+          ctx.fillStyle = 'rgba(183, 243, 107, ' + alpha.toFixed(3) + ')';
+          ctx.fillRect(nx - s * 0.5, ny - s * 0.5, s, s);
+        }
+        if (!reducedMotion) requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+
+</body></html>

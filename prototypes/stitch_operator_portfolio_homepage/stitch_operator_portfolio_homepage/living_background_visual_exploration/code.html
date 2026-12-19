@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living Background — Visual Exploration</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 540px;
+      background-color: #101110;
+      overflow: hidden;
+    }
+
+    .bg-stage {
+      position: relative;
+      width: 100%;
+      height: 540px;
+      background-color: #101110;
+      overflow: hidden;
+    }
+
+    /* Layer 1: Dark technical grid foundation */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(48, 49, 47, 0.26) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 49, 47, 0.26) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    /* Layer 2: Restrained ambient green lighting and depth */
+    .bg-ambient {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(65% 55% at 18% 22%, rgba(31, 55, 0, 0.28) 0%, transparent 70%),
+        radial-gradient(55% 50% at 82% 76%, rgba(183, 243, 107, 0.045) 0%, transparent 72%),
+        radial-gradient(45% 45% at 52% 48%, rgba(31, 55, 0, 0.14) 0%, transparent 75%);
+      pointer-events: none;
+    }
+
+    /* Layer 3: Faint horizontal scanning light */
+    @keyframes scanSweep {
+      0% { transform: translateY(-160px); opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translateY(580px); opacity: 0; }
+    }
+
+    .bg-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 140px;
+      background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(183, 243, 107, 0.015) 55%,
+        rgba(183, 243, 107, 0.048) 98%,
+        rgba(183, 243, 107, 0.09) 100%
+      );
+      animation: scanSweep 18s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Layer 4: Subtle network topology canvas */
+    #living-network-exploration {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-scanline {
+        animation: none;
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-stage" aria-label="Living animated technical network background exploration">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="bg-ambient" aria-hidden="true"></div>
+    <div class="bg-scanline" aria-hidden="true"></div>
+    <canvas id="living-network-exploration" aria-hidden="true"></canvas>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('living-network-exploration');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let nodes = [];
+      let pulses = [];
+
+      const pointer = { x: -9999, y: -9999, active: false, normX: 0, normY: 0 };
+      const parallax = { x: 0, y: 0 };
+
+      function rand(min, max) {
+        return Math.random() * (max - min) + min;
+      }
+
+      function initNodes() {
+        const count = Math.max(18, Math.min(34, Math.floor((width * height) / 18000)));
+        nodes = [];
+        pulses = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: rand(32, width - 32),
+            y: rand(32, height - 32),
+            vx: rand(-0.08, 0.08),
+            vy: rand(-0.08, 0.08),
+            size: rand(1.4, 2.2),
+            baseAlpha: rand(0.16, 0.30),
+            illumination: 0,
+            illuminationDir: 0,
+            nextFlashAt: performance.now() + rand(1200, 11000),
+            depth: rand(0.4, 1.0)
+          });
+        }
+      }
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        width = rect.width || 960;
+        height = rect.height || 540;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initNodes();
+      }
+
+      window.addEventListener('mousemove', function (e) {
+        const rect = canvas.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.active = pointer.x >= 0 && pointer.x <= width && pointer.y >= 0 && pointer.y <= height;
+        pointer.normX = (pointer.x / width - 0.5) * 2;
+        pointer.normY = (pointer.y / height - 0.5) * 2;
+      });
+
+      window.addEventListener('mouseleave', function () {
+        pointer.active = false;
+      });
+
+      function spawnPulse(now) {
+        if (pulses.length >= 3 || nodes.length < 2) return;
+        const aIdx = Math.floor(Math.random() * nodes.length);
+        const a = nodes[aIdx];
+        let bestIdx = -1;
+        let bestDist = 175;
+        for (let i = 0; i < nodes.length; i++) {
+          if (i === aIdx) continue;
+          const b = nodes[i];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d > 48 && d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        }
+        if (bestIdx !== -1) {
+          pulses.push({
+            from: aIdx,
+            to: bestIdx,
+            progress: 0,
+            speed: rand(0.0032, 0.0055),
+            born: now
+          });
+        }
+      }
+
+      let lastPulseTime = performance.now();
+
+      function frame(now) {
+        ctx.clearRect(0, 0, width, height);
+
+        // Smooth subtle parallax
+        const targetPx = pointer.active ? pointer.normX * -6 : 0;
+        const targetPy = pointer.active ? pointer.normY * -6 : 0;
+        parallax.x += (targetPx - parallax.x) * 0.04;
+        parallax.y += (targetPy - parallax.y) * 0.04;
+
+        // Update node positions and organic illumination
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < 24 || n.x > width - 24) n.vx *= -1;
+            if (n.y < 24 || n.y > height - 24) n.vy *= -1;
+
+            if (now >= n.nextFlashAt && n.illuminationDir === 0) {
+              n.illuminationDir = 1;
+            }
+            if (n.illuminationDir === 1) {
+              n.illumination += 0.012;
+              if (n.illumination >= 1) {
+                n.illumination = 1;
+                n.illuminationDir = -1;
+              }
+            } else if (n.illuminationDir === -1) {
+              n.illumination -= 0.008;
+              if (n.illumination <= 0) {
+                n.illumination = 0;
+                n.illuminationDir = 0;
+                n.nextFlashAt = now + rand(3500, 14000);
+              }
+            }
+          }
+        }
+
+        // Occasional pulse trigger
+        if (!reducedMotion && now - lastPulseTime > rand(1800, 3600)) {
+          spawnPulse(now);
+          lastPulseTime = now;
+        }
+
+        const maxDist = 165;
+
+        // Draw thin connecting lines
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          const ax = a.x + parallax.x * a.depth;
+          const ay = a.y + parallax.y * a.depth;
+
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const bx = b.x + parallax.x * b.depth;
+            const by = b.y + parallax.y * b.depth;
+
+            const dist = Math.hypot(ax - bx, ay - by);
+            if (dist < maxDist) {
+              const distFade = 1 - dist / maxDist;
+              let proxBoost = 0;
+              if (pointer.active) {
+                const mx = (ax + bx) * 0.5;
+                const my = (ay + by) * 0.5;
+                const pd = Math.hypot(mx - pointer.x, my - pointer.y);
+                if (pd < 150) {
+                  proxBoost = (1 - pd / 150) * 0.22;
+                }
+              }
+              const glowBoost = Math.max(a.illumination, b.illumination) * 0.14;
+
+              ctx.beginPath();
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(bx, by);
+              ctx.lineWidth = 0.75;
+              if (proxBoost > 0.04 || glowBoost > 0.04) {
+                ctx.strokeStyle = 'rgba(183, 243, 107, ' + (0.08 * distFade + proxBoost + glowBoost).toFixed(3) + ')';
+              } else {
+                ctx.strokeStyle = 'rgba(133, 138, 130, ' + (0.14 * distFade).toFixed(3) + ')';
+              }
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw subtle connection pulses
+        for (let p = pulses.length - 1; p >= 0; p--) {
+          const pulse = pulses[p];
+          pulse.progress += pulse.speed;
+          if (pulse.progress >= 1) {
+            pulses.splice(p, 1);
+            continue;
+          }
+          const a = nodes[pulse.from];
+          const b = nodes[pulse.to];
+          const ax = a.x + parallax.x * a.depth;
+          const ay = a.y + parallax.y * a.depth;
+          const bx = b.x + parallax.x * b.depth;
+          const by = b.y + parallax.y * b.depth;
+          const px = ax + (bx - ax) * pulse.progress;
+          const py = ay + (by - ay) * pulse.progress;
+          const alpha = Math.sin(pulse.progress * Math.PI) * 0.55;
+
+          ctx.fillStyle = 'rgba(183, 243, 107, ' + alpha.toFixed(3) + ')';
+          ctx.fillRect(px - 1.25, py - 1.25, 2.5, 2.5);
+        }
+
+        // Draw tiny acid-lime nodes
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          let nx = n.x + parallax.x * n.depth;
+          let ny = n.y + parallax.y * n.depth;
+
+          let prox = 0;
+          if (pointer.active) {
+            const pd = Math.hypot(nx - pointer.x, ny - pointer.y);
+            if (pd < 145) {
+              prox = 1 - pd / 145;
+              // Subtle organic micro-shift toward cursor
+              nx += (pointer.x - nx) * prox * 0.045;
+              ny += (pointer.y - ny) * prox * 0.045;
+            }
+          }
+
+          const alpha = Math.min(0.85, n.baseAlpha + n.illumination * 0.52 + prox * 0.45);
+          const s = n.size + n.illumination * 0.6 + prox * 0.7;
+
+          if (n.illumination > 0.1 || prox > 0.1) {
+            ctx.fillStyle = 'rgba(183, 243, 107, ' + (alpha * 0.18).toFixed(3) + ')';
+            ctx.fillRect(nx - s * 1.4, ny - s * 1.4, s * 2.8, s * 2.8);
+          }
+
+          ctx.fillStyle = 'rgba(183, 243, 107, ' + alpha.toFixed(3) + ')';
+          ctx.fillRect(nx - s * 0.5, ny - s * 0.5, s, s);
+        }
+
+        if (!reducedMotion) {
+          requestAnimationFrame(frame);
+        }
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

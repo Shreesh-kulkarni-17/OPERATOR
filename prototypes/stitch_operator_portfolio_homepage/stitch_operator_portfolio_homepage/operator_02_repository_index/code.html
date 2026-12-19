@@ -1,0 +1,993 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATOR — 02 Repository Index</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101110',
+        'on-background': '#E8E9E3',
+        'surface': '#101110',
+        'on-surface': '#E8E9E3',
+        'surface-container': '#1B1C1B',
+        'on-surface-container': '#E8E9E3',
+        'surface-container-high': '#30312F',
+        'on-surface-container-high': '#E8E9E3',
+        'acid-lime': '#B7F36B',
+        'on-acid-lime': '#102000',
+        'acid-lime-muted': '#1F3700',
+        'on-acid-lime-muted': '#D3FF99',
+        'secondary-text': '#858A82',
+        'muted-text': '#A8ADA4',
+        'outline': '#464745',
+        'outline-variant': '#30312F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '72px',
+        'page-margin': '24px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="94cf8964994edaf3===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .soc-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(48, 49, 47, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 49, 47, 0.24) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .soc-ambient-bg {
+      background-image:
+        radial-gradient(60% 50% at 15% 18%, rgba(31, 55, 0, 0.24) 0%, transparent 70%),
+        radial-gradient(50% 45% at 85% 80%, rgba(183, 243, 107, 0.038) 0%, transparent 72%),
+        radial-gradient(45% 45% at 50% 50%, rgba(31, 55, 0, 0.10) 0%, transparent 75%);
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-160px); opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translateY(105vh); opacity: 0; }
+    }
+    .soc-scanline {
+      height: 140px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(183, 243, 107, 0.012) 55%, rgba(183, 243, 107, 0.04) 98%, rgba(183, 243, 107, 0.075) 100%);
+      animation: scanSweep 19s linear infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .animate-status-dot { animation: statusPulse 2.6s cubic-bezier(0.2, 0, 0, 1) infinite; }
+
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .animate-skeleton { animation: skeletonPulse 1.8s ease-in-out infinite; }
+
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel-reveal { animation: panelReveal 240ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .soc-scanline { animation: none !important; display: none !important; }
+      .animate-status-dot, .animate-skeleton, .animate-panel-reveal { animation: none !important; }
+    }
+  ">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .soc-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(48, 49, 47, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 49, 47, 0.24) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .soc-ambient-bg {
+      background-image:
+        radial-gradient(60% 50% at 15% 18%, rgba(31, 55, 0, 0.24) 0%, transparent 70%),
+        radial-gradient(50% 45% at 85% 80%, rgba(183, 243, 107, 0.038) 0%, transparent 72%),
+        radial-gradient(45% 45% at 50% 50%, rgba(31, 55, 0, 0.10) 0%, transparent 75%);
+    }
+    @keyframes scanSweep {
+      0% { transform: translateY(-160px); opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translateY(1075px); opacity: 0; }
+    }
+    .soc-scanline {
+      height: 140px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(183, 243, 107, 0.012) 55%, rgba(183, 243, 107, 0.04) 98%, rgba(183, 243, 107, 0.075) 100%);
+      animation: scanSweep 19s linear infinite;
+    }
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .animate-status-dot { animation: statusPulse 2.6s cubic-bezier(0.2, 0, 0, 1) infinite; }
+
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .animate-skeleton { animation: skeletonPulse 1.8s ease-in-out infinite; }
+
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-panel-reveal { animation: panelReveal 240ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .soc-scanline { animation: none !important; display: none !important; }
+      .animate-status-dot, .animate-skeleton, .animate-panel-reveal { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-acid-lime selection:text-on-acid-lime overflow-x-hidden">
+
+  <!-- Fixed Living Background System (scroll-consistent) -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute inset-0 soc-grid-bg"></div>
+    <div class="absolute inset-0 soc-ambient-bg"></div>
+    <div class="soc-scanline absolute left-0 right-0 top-0"></div>
+    <canvas id="living-network-bg" class="absolute inset-0 w-full h-full block"></canvas>
+  </div>
+
+  <div class="min-h-[1024px] flex flex-col justify-between relative z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Minimal Navigation (Shell Parity) -->
+    <header class="sticky top-0 z-30 pt-gutter-md md:pt-gutter-lg px-page-margin-mobile md:px-page-margin">
+      <div class="max-w-6xl mx-auto flex justify-center">
+        <nav aria-label="Primary navigation" class="w-full md:w-auto bg-surface-container border border-outline-variant rounded-none px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xl">
+          <a href="../homepage/OperatorHomepage.html" class="inline-flex items-center gap-gutter-sm text-on-surface hover:text-acid-lime transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+            <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-background border border-outline rounded-none font-label text-label-md text-acid-lime uppercase">
+              <span data-design-text-token="label-md">SK</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase tracking-wider">OPERATOR</span>
+          </a>
+
+          <ul class="hidden md:flex items-center gap-gutter-lg" role="list">
+            <li>
+              <a href="../homepage/OperatorHomepage.html" class="inline-block relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">About</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="#repo-index-top" aria-current="page" class="inline-block relative py-gutter-xs font-label text-label-md uppercase text-on-surface hover:text-acid-lime transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Projects</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-100" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <button type="button" class="relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Arsenal</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Activity</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="relative py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">Contact</span>
+                <span class="block h-0.5 w-full bg-acid-lime mt-gutter-xs opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-background text-on-surface border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-acid-lime hover:text-acid-lime">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </nav>
+      </div>
+
+      <div id="mobile-nav-drawer" hidden class="md:hidden max-w-6xl mx-auto mt-gutter-xs bg-surface-container border border-outline-variant rounded-none p-gutter-md">
+        <ul class="flex flex-col gap-gutter-sm" role="list">
+          <li>
+            <a href="../homepage/OperatorHomepage.html" class="block w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">About</span>
+            </a>
+          </li>
+          <li>
+            <a href="#repo-index-top" aria-current="page" class="block w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-acid-lime border-l-2 border-acid-lime bg-background">
+              <span data-design-text-token="label-lg">Projects</span>
+            </a>
+          </li>
+          <li>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Arsenal</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Activity</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Contact</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Main Section 02: GitHub-Driven Repository Archive -->
+    <main id="repo-index-top" class="flex-1 px-page-margin-mobile md:px-page-margin py-gutter-2xl md:py-section">
+      <div class="max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Section Introduction -->
+        <section aria-labelledby="repo-heading" class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-xl">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-section" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant rounded-none">
+                <span class="w-2 h-2 rounded-full bg-acid-lime inline-block animate-status-dot" aria-hidden="true"></span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">02 // REPOSITORY INDEX</span>
+              </span>
+
+              <a href="https://github.com/Shreesh-kulkarni-17" target="_blank" rel="noopener noreferrer" data-component-id="badge-discovery" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-acid-lime-muted border border-outline rounded-xs hover:border-acid-lime transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-acid-lime-muted uppercase">GITHUB // SHREESH-KULKARNI-17</span>
+                <span class="material-symbols-outlined text-label-sm text-on-acid-lime-muted" aria-hidden="true">north_east</span>
+              </a>
+            </div>
+
+            <!-- Interactive State Switcher for Design Inspection -->
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Archive state preview">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase mr-gutter-xs">STATE:</span>
+              <button type="button" data-state-btn="loaded" class="state-btn px-gutter-sm py-gutter-xs bg-acid-lime text-on-acid-lime border border-acid-lime font-label text-label-sm uppercase">
+                <span data-design-text-token="label-sm">Loaded</span>
+              </button>
+              <button type="button" data-state-btn="loading" class="state-btn px-gutter-sm py-gutter-xs bg-surface-container text-secondary-text border border-outline-variant font-label text-label-sm uppercase hover:text-on-surface">
+                <span data-design-text-token="label-sm">Loading</span>
+              </button>
+              <button type="button" data-state-btn="empty" class="state-btn px-gutter-sm py-gutter-xs bg-surface-container text-secondary-text border border-outline-variant font-label text-label-sm uppercase hover:text-on-surface">
+                <span data-design-text-token="label-sm">No Repos</span>
+              </button>
+              <button type="button" data-state-btn="no-results" class="state-btn px-gutter-sm py-gutter-xs bg-surface-container text-secondary-text border border-outline-variant font-label text-label-sm uppercase hover:text-on-surface">
+                <span data-design-text-token="label-sm">No Search</span>
+              </button>
+              <button type="button" data-state-btn="error" class="state-btn px-gutter-sm py-gutter-xs bg-surface-container text-secondary-text border border-outline-variant font-label text-label-sm uppercase hover:text-on-surface">
+                <span data-design-text-token="label-sm">API Error</span>
+              </button>
+            </div>
+          </div>
+
+          <h1 id="repo-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">The things I&#39;ve built.</h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text max-w-prose text-pretty">An evolving collection of projects, experiments and technical explorations.</p>
+        </section>
+
+        <!-- Compact Repository Overview Strip (Dynamic Placeholders) -->
+        <section aria-label="Repository overview" class="bg-surface-container border border-outline-variant rounded-none p-gutter-lg">
+          <dl class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">PUBLIC REPOSITORIES</dt>
+              <dd id="overview-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container tabular-nums">{{repo.total_count}}</dd>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">LANGUAGES REPRESENTED</dt>
+              <dd id="overview-langs" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container tabular-nums">{{repo.language_count}}</dd>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+              <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">MOST RECENTLY PUSHED</dt>
+              <dd id="overview-recent" data-design-text-token="headline-md" class="font-headline text-headline-md text-acid-lime">{{repo.latest_pushed.name}}</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Search, Language Filter & Sort Controls -->
+        <section aria-label="Search and filter repositories" class="bg-surface-container border border-outline-variant rounded-none p-gutter-md flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <!-- Search Input -->
+            <div class="md:col-span-6 relative">
+              <label for="repo-search" class="sr-only">Search repositories</label>
+              <span class="material-symbols-outlined text-secondary-text text-body-lg absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="repo-search" type="search" placeholder="Search Shreesh-kulkarni-17 repositories, topics, or descriptions..." class="w-full bg-background border border-outline-variant rounded-none pl-10 pr-gutter-md py-gutter-sm font-label text-label-md text-on-surface placeholder:text-secondary-text focus:border-acid-lime focus:ring-0">
+            </div>
+
+            <!-- Language Filter -->
+            <div class="md:col-span-3">
+              <label for="lang-filter" class="sr-only">Filter by programming language</label>
+              <select id="lang-filter" class="w-full bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-label text-label-md text-on-surface uppercase focus:border-acid-lime focus:ring-0">
+                <option value="all">LANGUAGE: ALL</option>
+                <option value="lang_01">LANG: {{language_01}}</option>
+                <option value="lang_02">LANG: {{language_02}}</option>
+                <option value="lang_03">LANG: {{language_03}}</option>
+              </select>
+            </div>
+
+            <!-- Sort Selector -->
+            <div class="md:col-span-3">
+              <label for="repo-sort" class="sr-only">Sort repositories</label>
+              <select id="repo-sort" class="w-full bg-background border border-outline-variant rounded-none px-gutter-md py-gutter-sm font-label text-label-md text-on-surface uppercase focus:border-acid-lime focus:ring-0">
+                <option value="updated">SORT: RECENTLY UPDATED</option>
+                <option value="created">SORT: RECENTLY CREATED</option>
+                <option value="stars">SORT: STARS</option>
+                <option value="alpha">SORT: ALPHABETICAL</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATE 1: SUCCESSFULLY LOADED REPOSITORIES -->
+        <section id="state-loaded" aria-label="Discovered repositories" class="flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Dynamic Repo Template 01: Standard Public Repository -->
+            <article data-component-id="card-repo" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-acid-lime">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SHREESH-KULKARNI-17 / PUBLIC</span>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">{{repo.name}}</h2>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-background border border-outline-variant rounded-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-acid-lime inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container uppercase">{{repo.language}}</span>
+                  </span>
+                </header>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text text-pretty">
+                  {{repo.description}}
+                </p>
+
+                <!-- Topics -->
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_01}}</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_02}}</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_03}}</span>
+                </div>
+
+                <!-- Dynamic Metadata Row -->
+                <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-outline-variant tabular-nums">
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">STARS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">{{stars}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">FORKS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">{{forks}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">UPDATED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{updated_at}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">PUSHED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{pushed_at}}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                <button type="button" data-open-repo="standard" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-background text-on-surface font-label uppercase border border-outline rounded-none transition-colors duration-state-change ease-state-change hover:border-acid-lime hover:text-acid-lime">
+                  <span data-design-text-token="label-md" class="text-label-md">Inspect repository</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="{{repo.html_url}}" class="inline-flex items-center gap-gutter-xs py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-acid-lime transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">GitHub</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Dynamic Repo Template 02: Forked Repository State -->
+            <article data-component-id="card-repo" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-acid-lime">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SHREESH-KULKARNI-17</span>
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs bg-acid-lime-muted border border-outline rounded-xs">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-acid-lime-muted uppercase">FORK</span>
+                      </span>
+                    </div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">{{repo.name}}</h2>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-background border border-outline-variant rounded-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-acid-lime inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container uppercase">{{repo.language}}</span>
+                  </span>
+                </header>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text text-pretty">
+                  {{repo.description}} · Forked from {{repo.parent.full_name}}.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_01}}</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_02}}</span>
+                </div>
+
+                <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-outline-variant tabular-nums">
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">STARS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">{{stars}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">FORKS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">{{forks}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">UPDATED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{updated_at}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">PUSHED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{pushed_at}}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                <button type="button" data-open-repo="forked" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-background text-on-surface font-label uppercase border border-outline rounded-none transition-colors duration-state-change ease-state-change hover:border-acid-lime hover:text-acid-lime">
+                  <span data-design-text-token="label-md" class="text-label-md">Inspect repository</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="{{repo.html_url}}" class="inline-flex items-center gap-gutter-xs py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-acid-lime transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">GitHub</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Dynamic Repo Template 03: Archived Repository State -->
+            <article data-component-id="card-repo" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-outline">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SHREESH-KULKARNI-17</span>
+                      <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs bg-surface-container-high border border-outline rounded-xs">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text uppercase">ARCHIVED</span>
+                      </span>
+                    </div>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-muted-text">{{repo.name}}</h2>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-background border border-outline-variant rounded-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-secondary-text inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">{{repo.language}}</span>
+                  </span>
+                </header>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-secondary-text text-pretty">
+                  {{repo.description}} · Read-only repository snapshot.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_01}}</span>
+                </div>
+
+                <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-outline-variant tabular-nums">
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">STARS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{stars}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">FORKS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{forks}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">UPDATED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">{{updated_at}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">PUSHED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-secondary-text">{{pushed_at}}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                <button type="button" data-open-repo="archived" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-background text-muted-text font-label uppercase border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-outline hover:text-on-surface">
+                  <span data-design-text-token="label-md" class="text-label-md">Inspect archive</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="{{repo.html_url}}" class="inline-flex items-center gap-gutter-xs py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">GitHub</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Dynamic Repo Template 04: Standard Public Repository -->
+            <article data-component-id="card-repo" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col justify-between gap-gutter-lg transition-colors duration-state-change ease-state-change hover:border-acid-lime">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-wrap items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SHREESH-KULKARNI-17 / PUBLIC</span>
+                    <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">{{repo.name}}</h2>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-background border border-outline-variant rounded-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-acid-lime inline-block" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-container uppercase">{{repo.language}}</span>
+                  </span>
+                </header>
+
+                <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text text-pretty">
+                  {{repo.description}}
+                </p>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_01}}</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text bg-background border border-outline-variant px-gutter-sm py-gutter-xs uppercase">{{topic_02}}</span>
+                </div>
+
+                <dl class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm pt-gutter-sm border-t border-outline-variant tabular-nums">
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">STARS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">{{stars}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">FORKS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container">{{forks}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">UPDATED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{updated_at}}</dd>
+                  </div>
+                  <div class="flex flex-col">
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">PUSHED</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-muted-text">{{pushed_at}}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+                <button type="button" data-open-repo="standard" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-background text-on-surface font-label uppercase border border-outline rounded-none transition-colors duration-state-change ease-state-change hover:border-acid-lime hover:text-acid-lime">
+                  <span data-design-text-token="label-md" class="text-label-md">Inspect repository</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </button>
+
+                <a href="{{repo.html_url}}" class="inline-flex items-center gap-gutter-xs py-gutter-xs font-label text-label-md uppercase text-secondary-text hover:text-acid-lime transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">GitHub</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+
+          <!-- Pagination / Load More Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary-text uppercase tabular-nums">SHOWING {{visible_count}} OF {{repo.total_count}} REPOSITORIES</span>
+            <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-surface-container text-on-surface font-label uppercase border border-outline rounded-none transition-colors duration-state-change ease-state-change hover:border-acid-lime hover:text-acid-lime">
+              <span data-design-text-token="label-md" class="text-label-md">Load more repositories</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STATE 2: LOADING REPOSITORIES (Subtle Skeletons) -->
+        <section id="state-loading" hidden aria-label="Loading repositories" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <div class="bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md animate-skeleton">
+            <div class="flex justify-between pb-gutter-sm border-b border-outline-variant">
+              <div class="h-5 w-40 bg-surface-container-high"></div>
+              <div class="h-5 w-20 bg-surface-container-high"></div>
+            </div>
+            <div class="h-4 w-full bg-surface-container-high"></div>
+            <div class="h-4 w-3/4 bg-surface-container-high"></div>
+            <div class="flex gap-gutter-xs pt-gutter-sm">
+              <div class="h-5 w-16 bg-background border border-outline-variant"></div>
+              <div class="h-5 w-20 bg-background border border-outline-variant"></div>
+            </div>
+          </div>
+          <div class="bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md animate-skeleton">
+            <div class="flex justify-between pb-gutter-sm border-b border-outline-variant">
+              <div class="h-5 w-44 bg-surface-container-high"></div>
+              <div class="h-5 w-20 bg-surface-container-high"></div>
+            </div>
+            <div class="h-4 w-full bg-surface-container-high"></div>
+            <div class="h-4 w-2/3 bg-surface-container-high"></div>
+            <div class="flex gap-gutter-xs pt-gutter-sm">
+              <div class="h-5 w-16 bg-background border border-outline-variant"></div>
+              <div class="h-5 w-24 bg-background border border-outline-variant"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STATE 3: NO REPOSITORIES FOUND -->
+        <section id="state-empty" hidden aria-label="No repositories found" class="bg-surface-container border border-outline-variant p-gutter-2xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-md text-secondary-text" aria-hidden="true">folder_off</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">No public repositories discovered</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text max-w-prose">
+            No public repositories were returned for Shreesh-kulkarni-17 at this time.
+          </p>
+        </section>
+
+        <!-- STATE 4: SEARCH WITH NO RESULTS -->
+        <section id="state-no-results" hidden aria-label="Search with no results" class="bg-surface-container border border-outline-variant p-gutter-2xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-md text-secondary-text" aria-hidden="true">search_off</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">No matching repositories</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text max-w-prose">
+            No repositories matched the active search query or language filter.
+          </p>
+          <button id="clear-filters-btn" type="button" class="px-gutter-lg py-gutter-sm bg-acid-lime text-on-acid-lime font-label uppercase border border-acid-lime rounded-none">
+            <span data-design-text-token="label-md" class="text-label-md">Reset filters</span>
+          </button>
+        </section>
+
+        <!-- STATE 5: API ERROR -->
+        <section id="state-error" hidden aria-label="GitHub API error" class="bg-surface-container border border-error p-gutter-2xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="material-symbols-outlined text-display-md text-error" aria-hidden="true">error_outline</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">Repository sync unavailable</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text max-w-prose">
+            Unable to reach the GitHub API for Shreesh-kulkarni-17 ({{error.status}}). Rate limit or upstream connectivity interrupted.
+          </p>
+          <button id="retry-sync-btn" type="button" class="px-gutter-lg py-gutter-sm bg-background text-on-surface font-label uppercase border border-outline rounded-none hover:border-acid-lime hover:text-acid-lime">
+            <span data-design-text-token="label-md" class="text-label-md">Retry discovery</span>
+          </button>
+        </section>
+
+        <!-- EXPANDABLE REPOSITORY DETAIL DRAWER (Interactive) -->
+        <section id="repo-detail-panel" hidden aria-labelledby="detail-repo-name" class="bg-surface-container border border-acid-lime rounded-none p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg animate-panel-reveal">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-acid-lime uppercase">REPOSITORY DOSSIER</span>
+                <span id="detail-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-on-acid-lime-muted bg-acid-lime-muted border border-outline px-gutter-sm py-gutter-xs uppercase">PUBLIC</span>
+              </div>
+              <h2 id="detail-repo-name" data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-on-surface-container">{{repo.name}}</h2>
+              <span id="detail-updated" data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">UPDATED {{repo.updated_at}} · PUSHED {{repo.pushed_at}}</span>
+            </div>
+
+            <button id="close-repo-detail" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm bg-background text-on-surface border border-outline-variant rounded-none font-label text-label-md uppercase hover:border-acid-lime hover:text-acid-lime">
+              <span data-design-text-token="label-md">Close</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+            </button>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+            <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="label-md" class="font-label text-label-md text-acid-lime uppercase">FULL DESCRIPTION</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-container">{{repo.description}}</p>
+              </div>
+              <div class="bg-background border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase pb-gutter-xs border-b border-outline-variant">README.MD PREVIEW</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-muted-text">
+                  {{readme.preview_excerpt}} — Rendered dynamically from the repository default branch README.
+                </p>
+              </div>
+            </div>
+
+            <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+              <div class="bg-background border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">STATISTICS</span>
+                <dl class="grid grid-cols-2 gap-gutter-sm tabular-nums">
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">STARS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface">{{repo.stargazers_count}}</dd>
+                  </div>
+                  <div>
+                    <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">FORKS</dt>
+                    <dd data-design-text-token="label-md" class="font-label text-label-md text-on-surface">{{repo.forks_count}}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <a href="{{repo.html_url}}" class="inline-flex items-center justify-between px-gutter-md py-gutter-md bg-acid-lime text-on-acid-lime font-label uppercase border border-acid-lime rounded-none hover:bg-on-acid-lime-muted">
+                <span data-design-text-token="label-lg" class="text-label-lg">Open on GitHub</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north_east</span>
+              </a>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimal Editorial Footer (Shell Parity) -->
+    <footer class="px-page-margin-mobile md:px-page-margin pb-gutter-lg">
+      <div class="max-w-6xl mx-auto pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SHREESH KULKARNI · OPERATOR WORKSPACE</span>
+        <span id="nav-feedback" data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text uppercase" aria-live="polite">SECTION // REPOSITORY INDEX</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const stateBtns = document.querySelectorAll('.state-btn');
+      const stateContainers = {
+        loaded: document.getElementById('state-loaded'),
+        loading: document.getElementById('state-loading'),
+        empty: document.getElementById('state-empty'),
+        'no-results': document.getElementById('state-no-results'),
+        error: document.getElementById('state-error')
+      };
+
+      function switchState(stateKey) {
+        Object.keys(stateContainers).forEach(function (k) {
+          const el = stateContainers[k];
+          if (!el) return;
+          if (k === stateKey) el.removeAttribute('hidden');
+          else el.setAttribute('hidden', '');
+        });
+        stateBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-state-btn') === stateKey;
+          btn.className = active
+            ? 'state-btn px-gutter-sm py-gutter-xs bg-acid-lime text-on-acid-lime border border-acid-lime font-label text-label-sm uppercase'
+            : 'state-btn px-gutter-sm py-gutter-xs bg-surface-container text-secondary-text border border-outline-variant font-label text-label-sm uppercase hover:text-on-surface';
+        });
+      }
+
+      stateBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchState(btn.getAttribute('data-state-btn'));
+        });
+      });
+
+      const clearBtn = document.getElementById('clear-filters-btn');
+      if (clearBtn) clearBtn.addEventListener('click', function () { switchState('loaded'); });
+      const retryBtn = document.getElementById('retry-sync-btn');
+      if (retryBtn) retryBtn.addEventListener('click', function () { switchState('loaded'); });
+
+      const detailPanel = document.getElementById('repo-detail-panel');
+      const closeDetailBtn = document.getElementById('close-repo-detail');
+      const openDetailBtns = document.querySelectorAll('[data-open-repo]');
+      openDetailBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const kind = btn.getAttribute('data-open-repo');
+          const badge = document.getElementById('detail-badge');
+          if (badge) {
+            badge.textContent = kind === 'forked' ? 'FORK' : kind === 'archived' ? 'ARCHIVED' : 'PUBLIC';
+          }
+          if (detailPanel) {
+            detailPanel.removeAttribute('hidden');
+            detailPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+      if (closeDetailBtn && detailPanel) {
+        closeDetailBtn.addEventListener('click', function () {
+          detailPanel.setAttribute('hidden', '');
+        });
+      }
+
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+      if (mobileToggle && mobileDrawer && mobileIcon) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+            mobileIcon.textContent = 'close';
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileIcon.textContent = 'menu';
+          }
+        });
+      }
+    })();
+
+    /* Living Background Network Topology */
+    (function () {
+      const canvas = document.getElementById('living-network-bg');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let nodes = [], pulses = [];
+      const pointer = { x: -9999, y: -9999, active: false, normX: 0, normY: 0 };
+      const parallax = { x: 0, y: 0 };
+      function rand(min, max) { return Math.random() * (max - min) + min; }
+      function initNodes() {
+        const count = Math.max(16, Math.min(34, Math.floor((width * height) / 36000)));
+        nodes = []; pulses = [];
+        for (let i = 0; i < count; i++) {
+          nodes.push({
+            x: rand(24, width - 24), y: rand(24, height - 24),
+            vx: rand(-0.07, 0.07), vy: rand(-0.07, 0.07),
+            size: rand(1.4, 2.1), baseAlpha: rand(0.15, 0.28),
+            illumination: 0, illuminationDir: 0,
+            nextFlashAt: performance.now() + rand(1400, 12000),
+            depth: rand(0.4, 1.0)
+          });
+        }
+      }
+      function resize() {
+        width = window.innerWidth || 1280;
+        height = window.innerHeight || 1024;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initNodes();
+      }
+      window.addEventListener('mousemove', function (e) {
+        pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+        pointer.normX = (pointer.x / width - 0.5) * 2;
+        pointer.normY = (pointer.y / height - 0.5) * 2;
+      });
+      window.addEventListener('mouseleave', function () { pointer.active = false; });
+      function spawnPulse() {
+        if (pulses.length >= 3 || nodes.length < 2) return;
+        const aIdx = Math.floor(Math.random() * nodes.length);
+        const a = nodes[aIdx];
+        let bestIdx = -1, bestDist = 185;
+        for (let i = 0; i < nodes.length; i++) {
+          if (i === aIdx) continue;
+          const b = nodes[i];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d > 52 && d < bestDist) { bestDist = d; bestIdx = i; }
+        }
+        if (bestIdx !== -1) pulses.push({ from: aIdx, to: bestIdx, progress: 0, speed: rand(0.003, 0.005) });
+      }
+      let lastPulseTime = performance.now();
+      function frame(now) {
+        ctx.clearRect(0, 0, width, height);
+        const targetPx = pointer.active ? pointer.normX * -6 : 0;
+        const targetPy = pointer.active ? pointer.normY * -6 : 0;
+        parallax.x += (targetPx - parallax.x) * 0.04;
+        parallax.y += (targetPy - parallax.y) * 0.04;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reducedMotion) {
+            n.x += n.vx; n.y += n.vy;
+            if (n.x < 20 || n.x > width - 20) n.vx *= -1;
+            if (n.y < 20 || n.y > height - 20) n.vy *= -1;
+            if (now >= n.nextFlashAt && n.illuminationDir === 0) n.illuminationDir = 1;
+            if (n.illuminationDir === 1) {
+              n.illumination += 0.011;
+              if (n.illumination >= 1) { n.illumination = 1; n.illuminationDir = -1; }
+            } else if (n.illuminationDir === -1) {
+              n.illumination -= 0.007;
+              if (n.illumination <= 0) { n.illumination = 0; n.illuminationDir = 0; n.nextFlashAt = now + rand(4000, 15000); }
+            }
+          }
+        }
+        if (!reducedMotion && now - lastPulseTime > rand(2000, 4000)) { spawnPulse(); lastPulseTime = now; }
+        const maxDist = 175;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i], ax = a.x + parallax.x * a.depth, ay = a.y + parallax.y * a.depth;
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j], bx = b.x + parallax.x * b.depth, by = b.y + parallax.y * b.depth;
+            const dist = Math.hypot(ax - bx, ay - by);
+            if (dist < maxDist) {
+              const distFade = 1 - dist / maxDist;
+              let proxBoost = 0;
+              if (pointer.active) {
+                const pd = Math.hypot((ax + bx) * 0.5 - pointer.x, (ay + by) * 0.5 - pointer.y);
+                if (pd < 145) proxBoost = (1 - pd / 145) * 0.18;
+              }
+              const glowBoost = Math.max(a.illumination, b.illumination) * 0.12;
+              ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineWidth = 0.7;
+              ctx.strokeStyle = (proxBoost > 0.04 || glowBoost > 0.04)
+                ? 'rgba(183, 243, 107, ' + (0.07 * distFade + proxBoost + glowBoost).toFixed(3) + ')'
+                : 'rgba(133, 138, 130, ' + (0.11 * distFade).toFixed(3) + ')';
+              ctx.stroke();
+            }
+          }
+        }
+        for (let p = pulses.length - 1; p >= 0; p--) {
+          const pulse = pulses[p]; pulse.progress += pulse.speed;
+          if (pulse.progress >= 1) { pulses.splice(p, 1); continue; }
+          const a = nodes[pulse.from], b = nodes[pulse.to];
+          const px = a.x + parallax.x * a.depth + (b.x + parallax.x * b.depth - (a.x + parallax.x * a.depth)) * pulse.progress;
+          const py = a.y + parallax.y * a.depth + (b.y + parallax.y * b.depth - (a.y + parallax.y * a.depth)) * pulse.progress;
+          ctx.fillStyle = 'rgba(183, 243, 107, ' + (Math.sin(pulse.progress * Math.PI) * 0.45).toFixed(3) + ')';
+          ctx.fillRect(px - 1.2, py - 1.2, 2.4, 2.4);
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          let nx = n.x + parallax.x * n.depth, ny = n.y + parallax.y * n.depth, prox = 0;
+          if (pointer.active) {
+            const pd = Math.hypot(nx - pointer.x, ny - pointer.y);
+            if (pd < 140) { prox = 1 - pd / 140; nx += (pointer.x - nx) * prox * 0.04; ny += (pointer.y - ny) * prox * 0.04; }
+          }
+          const alpha = Math.min(0.75, n.baseAlpha + n.illumination * 0.45 + prox * 0.35);
+          const s = n.size + n.illumination * 0.5 + prox * 0.5;
+          ctx.fillStyle = 'rgba(183, 243, 107, ' + alpha.toFixed(3) + ')';
+          ctx.fillRect(nx - s * 0.5, ny - s * 0.5, s, s);
+        }
+        if (!reducedMotion) requestAnimationFrame(frame);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      requestAnimationFrame(frame);
+    })();
+  </script>
+
+
+</body></html>

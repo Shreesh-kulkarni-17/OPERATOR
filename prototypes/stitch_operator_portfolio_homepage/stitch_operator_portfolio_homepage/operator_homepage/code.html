@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPERATOR — Shreesh Kulkarni</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101110',
+        'on-background': '#E8E9E3',
+        'surface': '#101110',
+        'on-surface': '#E8E9E3',
+        'surface-container': '#1B1C1B',
+        'on-surface-container': '#E8E9E3',
+        'surface-container-high': '#30312F',
+        'on-surface-container-high': '#E8E9E3',
+        'acid-lime': '#B7F36B',
+        'on-acid-lime': '#102000',
+        'acid-lime-muted': '#1F3700',
+        'on-acid-lime-muted': '#D3FF99',
+        'secondary-text': '#858A82',
+        'muted-text': '#A8ADA4',
+        'outline': '#464745',
+        'outline-variant': '#30312F',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section': '72px',
+        'page-margin': '24px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&amp;family=Schibsted+Grotesk:wght@600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle architectural SOC grid texture */
+    .soc-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(48, 49, 47, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(48, 49, 47, 0.24) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Restrained living interface animations */
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.88); }
+    }
+    .animate-status-dot {
+      animation: statusPulse 2.6s cubic-bezier(0.2, 0, 0, 1) infinite;
+    }
+
+    @keyframes nodeDriftA {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(3px, -4px); }
+    }
+    @keyframes nodeDriftB {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-4px, 3px); }
+    }
+    @keyframes nodeDriftC {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(2px, 4px); }
+    }
+    .node-drift-a { animation: nodeDriftA 7s ease-in-out infinite; }
+    .node-drift-b { animation: nodeDriftB 8.5s ease-in-out infinite; }
+    .node-drift-c { animation: nodeDriftC 6.5s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-status-dot,
+      .node-drift-a,
+      .node-drift-b,
+      .node-drift-c {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-acid-lime selection:text-on-acid-lime overflow-x-hidden">
+
+  <div class="min-h-[1024px] soc-grid-bg flex flex-col justify-between relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Floating Minimal Navigation -->
+    <header class="sticky top-0 z-30 pt-gutter-md md:pt-gutter-lg px-page-margin-mobile md:px-page-margin">
+      <div class="max-w-6xl mx-auto flex justify-center">
+        <nav aria-label="Primary navigation" class="w-full md:w-auto bg-surface-container border border-outline-variant rounded-none px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-xl">
+          <!-- Personal Monogram / Wordmark -->
+          <a href="#top" class="inline-flex items-center gap-gutter-sm text-on-surface hover:text-acid-lime transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+            <span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-background border border-outline rounded-none font-label text-label-md text-acid-lime uppercase">
+              <span data-design-text-token="label-md">SK</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface uppercase tracking-wider">OPERATOR</span>
+          </a>
+
+          <!-- Desktop Nav Links -->
+          <ul class="hidden md:flex items-center gap-gutter-lg" role="list">
+            <li>
+              <button type="button" data-nav-target="about" class="nav-item relative py-gutter-xs font-label text-label-md uppercase text-on-surface transition-colors duration-state-change ease-state-change hover:text-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+                <span data-design-text-token="label-md">About</span>
+                <span class="nav-indicator block h-0.5 w-full bg-acid-lime mt-gutter-xs transition-opacity duration-surface-enter ease-surface-enter opacity-100" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="projects" class="nav-item relative py-gutter-xs font-label text-label-md uppercase text-secondary-text transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+                <span data-design-text-token="label-md">Projects</span>
+                <span class="nav-indicator block h-0.5 w-full bg-acid-lime mt-gutter-xs transition-opacity duration-surface-enter ease-surface-enter opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="arsenal" class="nav-item relative py-gutter-xs font-label text-label-md uppercase text-secondary-text transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+                <span data-design-text-token="label-md">Arsenal</span>
+                <span class="nav-indicator block h-0.5 w-full bg-acid-lime mt-gutter-xs transition-opacity duration-surface-enter ease-surface-enter opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="activity" class="nav-item relative py-gutter-xs font-label text-label-md uppercase text-secondary-text transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+                <span data-design-text-token="label-md">Activity</span>
+                <span class="nav-indicator block h-0.5 w-full bg-acid-lime mt-gutter-xs transition-opacity duration-surface-enter ease-surface-enter opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button type="button" data-nav-target="contact" class="nav-item relative py-gutter-xs font-label text-label-md uppercase text-secondary-text transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+                <span data-design-text-token="label-md">Contact</span>
+                <span class="nav-indicator block h-0.5 w-full bg-acid-lime mt-gutter-xs transition-opacity duration-surface-enter ease-surface-enter opacity-0" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 bg-background text-on-surface border border-outline-variant rounded-none transition-colors duration-state-change ease-state-change hover:border-acid-lime hover:text-acid-lime focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden max-w-6xl mx-auto mt-gutter-xs bg-surface-container border border-outline-variant rounded-none p-gutter-md">
+        <ul class="flex flex-col gap-gutter-sm" role="list">
+          <li>
+            <button type="button" data-nav-target="about" class="mobile-nav-item w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-acid-lime border-l-2 border-acid-lime bg-background">
+              <span data-design-text-token="label-lg">About</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-nav-target="projects" class="mobile-nav-item w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Projects</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-nav-target="arsenal" class="mobile-nav-item w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Arsenal</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-nav-target="activity" class="mobile-nav-item w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Activity</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-nav-target="contact" class="mobile-nav-item w-full text-left px-gutter-sm py-gutter-sm font-label text-label-lg uppercase text-secondary-text hover:text-on-surface border-l-2 border-transparent">
+              <span data-design-text-token="label-lg">Contact</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <!-- Main Workspace Content -->
+    <main id="top" class="flex-1 flex flex-col justify-center px-page-margin-mobile md:px-page-margin py-gutter-2xl md:py-section">
+      <div class="max-w-6xl w-full mx-auto flex flex-col gap-gutter-2xl md:gap-section">
+
+        <!-- Centered Minimalist Hero Section -->
+        <section aria-labelledby="hero-heading" class="flex flex-col items-center text-center max-w-3xl mx-auto gap-gutter-lg pt-gutter-md md:pt-gutter-xl">
+
+          <!-- Status & Technical Identity Row -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <!-- COMPONENT: badge-status -->
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs bg-surface-container border border-outline-variant rounded-none">
+              <span class="w-2 h-2 rounded-full bg-acid-lime inline-block animate-status-dot" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">FOCUS: SYSTEMS &amp; SECURITY</span>
+            </span>
+
+            <!-- COMPONENT: badge-identity -->
+            <span data-component-id="badge-identity" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-acid-lime-muted border border-outline rounded-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-acid-lime-muted uppercase">ID // SEC-DEV · LINUX</span>
+            </span>
+          </div>
+
+          <!-- Primary Identity Heading & Supporting Statement -->
+          <div class="flex flex-col items-center gap-gutter-md">
+            <!-- COMPONENT: typography-display -->
+            <h1 id="hero-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase text-balance">SHREESH KULKARNI.</h1>
+
+            <p data-design-text-token="display-md" class="font-headline text-display-md-mobile md:text-display-md text-secondary-text text-balance">Exploring. Building. Securing.</p>
+          </div>
+
+          <!-- Editorial Description -->
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-muted-text max-w-prose text-pretty">Cybersecurity enthusiast, developer and Linux explorer. Interested in understanding systems, building useful things and discovering how technology works beneath the surface.</p>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="cta-explore" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-acid-lime text-on-acid-lime font-label uppercase border border-acid-lime rounded-none transition-colors duration-state-change ease-state-change hover:bg-on-acid-lime-muted hover:border-on-acid-lime-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2 active:opacity-90">
+              <span data-design-text-token="label-lg" class="text-label-lg">Explore my work</span>
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button id="cta-contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md bg-transparent text-on-surface font-label uppercase border border-transparent rounded-none transition-colors duration-state-change ease-state-change hover:text-acid-lime hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid-lime focus-visible:outline-offset-2">
+              <span data-design-text-token="label-lg" class="text-label-lg">Get in touch</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Asymmetric SOC-Inspired Operational Details Panel -->
+        <section aria-label="Operational profile" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left 8 cols: Static Truthful Profile Matrix -->
+          <!-- COMPONENT: card-outlined -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="lg:col-span-8 bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-acid-lime text-body-lg" aria-hidden="true">terminal</span>
+                <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">OPERATOR PROFILE</h2>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">WORKSPACE // BASELINE</span>
+            </header>
+
+            <dl class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">CURRENT FOCUS</dt>
+                <dd data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">Cybersecurity</dd>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">ENVIRONMENT</dt>
+                <dd data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">Linux</dd>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs border-l border-outline-variant pl-gutter-md">
+                <dt data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">INTERESTS</dt>
+                <dd data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-container">Security research / Development</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Right 4 cols: Decorative Network Topology Visualization -->
+          <!-- COMPONENT: card-topology -->
+          <article data-component-id="card-topology" data-component-type="card" data-component-variant="outlined" class="lg:col-span-4 bg-surface-container border border-outline-variant rounded-none p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-container uppercase">TOPOLOGY</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">DECORATIVE</span>
+            </header>
+
+            <div class="flex items-center justify-center py-gutter-xs">
+              <svg viewBox="0 0 260 96" class="w-full max-w-xs h-24 overflow-visible" role="img" aria-label="Decorative node network illustration">
+                <!-- Structural Edges -->
+                <line x1="28" y1="54" x2="92" y2="24" stroke="#30312F" stroke-width="1"></line>
+                <line x1="92" y1="24" x2="156" y2="62" stroke="#464745" stroke-width="1"></line>
+                <line x1="92" y1="24" x2="188" y2="20" stroke="#30312F" stroke-width="1"></line>
+                <line x1="156" y1="62" x2="232" y2="42" stroke="#464745" stroke-width="1"></line>
+                <line x1="188" y1="20" x2="232" y2="42" stroke="#30312F" stroke-width="1"></line>
+                <line x1="28" y1="54" x2="156" y2="62" stroke="#30312F" stroke-width="1" stroke-dasharray="3 3"></line>
+
+                <!-- Nodes with restrained CSS drift -->
+                <g class="node-drift-a" style="transform-box: fill-box; transform-origin: center;">
+                  <rect x="24" y="50" width="8" height="8" fill="#101110" stroke="#858A82" stroke-width="1.5"></rect>
+                </g>
+                <g class="node-drift-b" style="transform-box: fill-box; transform-origin: center;">
+                  <rect x="87" y="19" width="10" height="10" fill="#B7F36B"></rect>
+                </g>
+                <g class="node-drift-c" style="transform-box: fill-box; transform-origin: center;">
+                  <rect x="152" y="58" width="8" height="8" fill="#101110" stroke="#E8E9E3" stroke-width="1.5"></rect>
+                </g>
+                <g class="node-drift-a" style="transform-box: fill-box; transform-origin: center;">
+                  <rect x="184" y="16" width="8" height="8" fill="#101110" stroke="#858A82" stroke-width="1.5"></rect>
+                </g>
+                <g class="node-drift-b" style="transform-box: fill-box; transform-origin: center;">
+                  <rect x="228" y="38" width="8" height="8" fill="#101110" stroke="#B7F36B" stroke-width="1.5"></rect>
+                </g>
+              </svg>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">NODE GRAPH</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text uppercase">5 NODES · STATIC</span>
+            </footer>
+          </article>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimal Editorial Footer -->
+    <footer class="px-page-margin-mobile md:px-page-margin pb-gutter-lg">
+      <div class="max-w-6xl mx-auto pt-gutter-md border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-secondary-text uppercase">SHREESH KULKARNI · OPERATOR WORKSPACE</span>
+        <span id="nav-feedback" data-design-text-token="label-sm" class="font-label text-label-sm text-muted-text uppercase" aria-live="polite">SECTION // ABOUT</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const navButtons = document.querySelectorAll('.nav-item');
+      const mobileNavButtons = document.querySelectorAll('.mobile-nav-item');
+      const feedbackEl = document.getElementById('nav-feedback');
+      const mobileToggle = document.getElementById('mobile-menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      const mobileIcon = document.getElementById('mobile-menu-icon');
+      const exploreBtn = document.getElementById('cta-explore');
+      const contactBtn = document.getElementById('cta-contact');
+
+      function setActiveSection(target) {
+        navButtons.forEach(function (btn) {
+          const isMatch = btn.getAttribute('data-nav-target') === target;
+          const indicator = btn.querySelector('.nav-indicator');
+          if (isMatch) {
+            btn.classList.remove('text-secondary-text');
+            btn.classList.add('text-on-surface');
+            if (indicator) {
+              indicator.classList.remove('opacity-0');
+              indicator.classList.add('opacity-100');
+            }
+          } else {
+            btn.classList.remove('text-on-surface');
+            btn.classList.add('text-secondary-text');
+            if (indicator) {
+              indicator.classList.remove('opacity-100');
+              indicator.classList.add('opacity-0');
+            }
+          }
+        });
+
+        mobileNavButtons.forEach(function (btn) {
+          const isMatch = btn.getAttribute('data-nav-target') === target;
+          if (isMatch) {
+            btn.classList.remove('text-secondary-text', 'border-transparent');
+            btn.classList.add('text-acid-lime', 'border-acid-lime', 'bg-background');
+          } else {
+            btn.classList.remove('text-acid-lime', 'border-acid-lime', 'bg-background');
+            btn.classList.add('text-secondary-text', 'border-transparent');
+          }
+        });
+
+        if (feedbackEl) {
+          feedbackEl.textContent = 'SECTION // ' + target.toUpperCase();
+        }
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveSection(btn.getAttribute('data-nav-target'));
+        });
+      });
+
+      mobileNavButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setActiveSection(btn.getAttribute('data-nav-target'));
+          if (mobileDrawer && mobileToggle && mobileIcon) {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileIcon.textContent = 'menu';
+          }
+        });
+      });
+
+      if (mobileToggle && mobileDrawer && mobileIcon) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+            mobileIcon.textContent = 'close';
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+            mobileIcon.textContent = 'menu';
+          }
+        });
+      }
+
+      if (exploreBtn) {
+        exploreBtn.addEventListener('click', function () {
+          setActiveSection('projects');
+        });
+      }
+
+      if (contactBtn) {
+        contactBtn.addEventListener('click', function () {
+          setActiveSection('contact');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
