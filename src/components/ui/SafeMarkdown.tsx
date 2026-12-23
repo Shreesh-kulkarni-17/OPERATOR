@@ -4,9 +4,11 @@ interface SafeMarkdownProps {
   markdown: string;
 }
 
-function isSafeHttpUrl(url: string): boolean {
+function isSafeUrl(url: string): boolean {
+  const trimmed = url.trim();
+  if (trimmed.startsWith('mailto:')) return true;
   try {
-    const parsed = new URL(url.trim());
+    const parsed = new URL(trimmed);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
   } catch {
     return false;
@@ -14,12 +16,13 @@ function isSafeHttpUrl(url: string): boolean {
 }
 
 /**
- * Parses inline markdown (links, inline code, bold) into safe React nodes.
- * Never interprets or executes raw HTML or javascript: URLs.
+ * Parses inline markdown (links, inline code, bold, italic) into safe React nodes.
+ * React escapes all text automatically, so literal angle brackets like `List<String>`
+ * or `a < b` are preserved safely without executing HTML.
  */
 function renderInline(text: string): ReactNode[] {
   const tokens: ReactNode[] = [];
-  const pattern = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g;
+  const pattern = /(`[^`]+`|\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|(?<!\*)\*[^*\n]+\*(?!\*)|_[^_\n]+_)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let key = 0;
@@ -45,17 +48,27 @@ function renderInline(text: string): ReactNode[] {
           {token.slice(2, -2)}
         </strong>,
       );
+    } else if (
+      (token.startsWith('*') && token.endsWith('*')) ||
+      (token.startsWith('_') && token.endsWith('_'))
+    ) {
+      tokens.push(
+        <em key={key++} className="italic text-muted-text">
+          {token.slice(1, -1)}
+        </em>,
+      );
     } else if (token.startsWith('[')) {
       const linkMatch = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
       if (linkMatch) {
         const [, label, href] = linkMatch;
-        if (isSafeHttpUrl(href)) {
+        if (isSafeUrl(href)) {
+          const external = !href.trim().startsWith('mailto:');
           tokens.push(
             <a
               key={key++}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={href.trim()}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
               className="text-acid-lime underline underline-offset-2 hover:text-on-acid-lime-muted"
             >
               {label}
@@ -64,6 +77,8 @@ function renderInline(text: string): ReactNode[] {
         } else {
           tokens.push(<Fragment key={key++}>{label}</Fragment>);
         }
+      } else {
+        tokens.push(token);
       }
     }
 
@@ -79,7 +94,9 @@ function renderInline(text: string): ReactNode[] {
 
 /**
  * Pure-React sanitized Markdown renderer for GitHub READMEs.
- * Strips/escapes raw HTML tags by rendering strictly as plain text or structured JSX blocks.
+ * Supports headings (mapped safely to h3–h6 without skipping levels), fenced code
+ * blocks with language badges, ordered/unordered lists, blockquotes, horizontal rules,
+ * links (http/https/mailto only), inline code, bold, and italic.
  */
 export function SafeMarkdown({ markdown }: SafeMarkdownProps) {
   const lines = markdown.replace(/\r\n/g, '\n').split('\n');
@@ -90,14 +107,15 @@ export function SafeMarkdown({ markdown }: SafeMarkdownProps) {
   while (i < lines.length) {
     const line = lines[i];
 
-    // Skip standalone HTML comments or raw HTML lines safely
-    if (/^\s*<!--.*-->\s*$/.test(line) || /^\s*<\/?[a-zA-Z][^>]*>\s*$/.test(line)) {
+    // Skip standalone HTML comments safely
+    if (/^\s*<!--.*-->\s*$/.test(line)) {
       i++;
       continue;
     }
 
-    // Fenced code block
+    // Fenced code block (preserves language tag)
     if (line.trimStart().startsWith('```')) {
+      const lang = line.trimStart().slice(3).trim();
       const codeLines: string[] = [];
       i++;
       while (i < lines.length && !lines[i].trimStart().startsWith('```')) {
@@ -106,49 +124,84 @@ export function SafeMarkdown({ markdown }: SafeMarkdownProps) {
       }
       i++;
       blocks.push(
-        <pre
-          key={blockKey++}
-          className="bg-surface-container border border-outline-variant p-gutter-md font-label text-label-sm text-acid-lime overflow-x-auto"
-        >
-          <code>{codeLines.join('\n')}</code>
-        </pre>,
+        <div key={blockKey++} className="bg-surface-container border border-outline-variant overflow-hidden">
+          {lang && (
+            <div className="px-gutter-sm py-1 border-b border-outline-variant font-label text-[10px] text-secondary-text uppercase">
+              {lang}
+            </div>
+          )}
+          <pre className="p-gutter-md font-label text-label-sm text-acid-lime overflow-x-auto">
+            <code>{codeLines.join('\n')}</code>
+          </pre>
+        </div>,
       );
       continue;
     }
 
-    // Headings
-    const headingMatch = /^(#{1,3})\s+(.+)$/.exec(line);
+    // Horizontal rule
+    if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) {
+      blocks.push(<hr key={blockKey++} className="border-outline-variant my-gutter-xs" />);
+      i++;
+      continue;
+    }
+
+    // Headings (# -> h3, ## -> h4, ### -> h5, ####+ -> h6)
+    const headingMatch = /^(#{1,6})\s+(.+)$/.exec(line);
     if (headingMatch) {
       const level = headingMatch[1].length;
-      const content = renderInline(headingMatch[2].replace(/<[^>]+>/g, ''));
+      const content = renderInline(headingMatch[2]);
       if (level === 1) {
         blocks.push(
-          <h4
-            key={blockKey++}
-            className="font-headline text-headline-md text-on-surface pt-gutter-xs"
-          >
+          <h3 key={blockKey++} className="font-headline text-headline-md text-on-surface pt-gutter-xs">
+            {content}
+          </h3>,
+        );
+      } else if (level === 2) {
+        blocks.push(
+          <h4 key={blockKey++} className="font-label text-label-md text-acid-lime uppercase pt-gutter-xs">
             {content}
           </h4>,
         );
-      } else {
+      } else if (level === 3) {
         blocks.push(
-          <h5
-            key={blockKey++}
-            className="font-label text-label-md text-acid-lime uppercase pt-gutter-xs"
-          >
+          <h5 key={blockKey++} className="font-label text-label-sm text-on-surface uppercase pt-gutter-xs">
             {content}
           </h5>,
+        );
+      } else {
+        blocks.push(
+          <h6 key={blockKey++} className="font-label text-label-sm text-secondary-text uppercase pt-gutter-xs">
+            {content}
+          </h6>,
         );
       }
       i++;
       continue;
     }
 
-    // Bullet list
+    // Blockquote
+    if (/^\s*>\s?/.test(line)) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+        quoteLines.push(lines[i].replace(/^\s*>\s?/, ''));
+        i++;
+      }
+      blocks.push(
+        <blockquote
+          key={blockKey++}
+          className="border-l-2 border-acid-lime pl-gutter-md py-gutter-xs font-body text-body-md text-muted-text italic"
+        >
+          {renderInline(quoteLines.join(' '))}
+        </blockquote>,
+      );
+      continue;
+    }
+
+    // Unordered list
     if (/^\s*[-*+]\s+/.test(line)) {
       const items: ReactNode[] = [];
       while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
-        const text = lines[i].replace(/^\s*[-*+]\s+/, '').replace(/<[^>]+>/g, '');
+        const text = lines[i].replace(/^\s*[-*+]\s+/, '');
         items.push(
           <li key={items.length} className="font-body text-body-md text-muted-text">
             {renderInline(text)}
@@ -160,6 +213,26 @@ export function SafeMarkdown({ markdown }: SafeMarkdownProps) {
         <ul key={blockKey++} className="list-disc pl-gutter-lg flex flex-col gap-gutter-xs">
           {items}
         </ul>,
+      );
+      continue;
+    }
+
+    // Ordered list
+    if (/^\s*\d+\.\s+/.test(line)) {
+      const items: ReactNode[] = [];
+      while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+        const text = lines[i].replace(/^\s*\d+\.\s+/, '');
+        items.push(
+          <li key={items.length} className="font-body text-body-md text-muted-text">
+            {renderInline(text)}
+          </li>,
+        );
+        i++;
+      }
+      blocks.push(
+        <ol key={blockKey++} className="list-decimal pl-gutter-lg flex flex-col gap-gutter-xs">
+          {items}
+        </ol>,
       );
       continue;
     }
@@ -187,16 +260,28 @@ export function SafeMarkdown({ markdown }: SafeMarkdownProps) {
       continue;
     }
 
-    // Paragraph
-    const cleanText = line.replace(/<[^>]+>/g, '').trim();
-    if (cleanText) {
+    // Multi-line paragraph
+    const paraLines: string[] = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !lines[i].trimStart().startsWith('```') &&
+      !/^(#{1,6})\s+/.test(lines[i]) &&
+      !/^\s*[-*+]\s+/.test(lines[i]) &&
+      !/^\s*\d+\.\s+/.test(lines[i]) &&
+      !/^\s*>\s?/.test(lines[i]) &&
+      !/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(lines[i])
+    ) {
+      paraLines.push(lines[i].trim());
+      i++;
+    }
+    if (paraLines.length > 0) {
       blocks.push(
         <p key={blockKey++} className="font-body text-body-md text-muted-text text-pretty">
-          {renderInline(cleanText)}
+          {renderInline(paraLines.join(' '))}
         </p>,
       );
     }
-    i++;
   }
 
   return <div className="flex flex-col gap-gutter-sm">{blocks}</div>;

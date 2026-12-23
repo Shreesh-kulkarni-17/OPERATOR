@@ -120,9 +120,23 @@ export async function fetchUserRepositories(
   return allRepos;
 }
 
+const README_MAX_CHARS = 8000;
+const NO_README_SENTINEL = '__OP_NO_README__';
+
+function truncateAtLineBoundary(text: string, maxChars: number): string {
+  if (text.length <= maxChars) return text;
+  const slice = text.slice(0, maxChars);
+  const lastNewline = slice.lastIndexOf('\n');
+  const trimmed = lastNewline > maxChars * 0.5 ? slice.slice(0, lastNewline) : slice;
+  // Close an unclosed fenced code block if truncation happened inside one
+  const fenceCount = (trimmed.match(/^```/gm) ?? []).length;
+  const fenceClose = fenceCount % 2 === 1 ? '\n```' : '';
+  return `${trimmed}${fenceClose}\n\n---\n_README preview truncated — view the full file on GitHub._`;
+}
+
 /**
  * Lazy-fetches raw README markdown for a repository with sessionStorage caching.
- * Returns null cleanly if no README exists (HTTP 404).
+ * Caches missing READMEs (HTTP 404) with a sentinel so they are not re-fetched.
  */
 export async function fetchRepoReadmeRaw(
   username: string,
@@ -130,7 +144,8 @@ export async function fetchRepoReadmeRaw(
   signal?: AbortSignal,
 ): Promise<string | null> {
   const cacheKey = `op_gh_readme_raw_${username}_${repoName}`;
-  const cached = readCache<string | null>(cacheKey);
+  const cached = readCache<string>(cacheKey);
+  if (cached === NO_README_SENTINEL) return null;
   if (cached !== null) return cached;
 
   const response = await fetch(
@@ -142,7 +157,7 @@ export async function fetchRepoReadmeRaw(
   );
 
   if (response.status === 404) {
-    writeCache(cacheKey, null);
+    writeCache(cacheKey, NO_README_SENTINEL);
     return null;
   }
 
@@ -150,9 +165,14 @@ export async function fetchRepoReadmeRaw(
     throw buildApiError(response, 'GitHub README fetch');
   }
 
-  const rawText = (await response.text()).slice(0, 8000);
-  writeCache(cacheKey, rawText);
-  return rawText || null;
+  const rawText = await response.text();
+  if (!rawText) {
+    writeCache(cacheKey, NO_README_SENTINEL);
+    return null;
+  }
+  const truncated = truncateAtLineBoundary(rawText, README_MAX_CHARS);
+  writeCache(cacheKey, truncated);
+  return truncated;
 }
 
 export function formatRepoDate(isoDate: string): string {

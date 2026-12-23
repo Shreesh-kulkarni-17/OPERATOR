@@ -3,7 +3,7 @@ import { BuilderCursor, type CursorColor } from './BuilderCursor';
 import { FigmaBox } from './FigmaBox';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
-const BOOT_STORAGE_KEY = 'operator_boot_v2_complete';
+export const BOOT_STORAGE_KEY = 'operator_boot_v2_complete';
 const TOTAL_DURATION_MS = 3200;
 
 interface RectBox {
@@ -149,6 +149,7 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
   useEffect(() => {
     if (!shouldRender) {
       document.documentElement.dataset.buildPhase = 'complete';
+      onComplete?.();
       return;
     }
 

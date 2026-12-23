@@ -91,6 +91,18 @@ export function ProjectsSection({ onLayoutChange }: ProjectsSectionProps) {
     return () => controller.abort();
   }, [loadRepos]);
 
+  // Close mobile dossier sheet on Escape
+  useEffect(() => {
+    if (!mobileSheetOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setMobileSheetOpen(false);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileSheetOpen]);
+
   const languages = useMemo(() => {
     const set = new Set<string>();
     for (const r of repos) {
@@ -460,7 +472,7 @@ export function ProjectsSection({ onLayoutChange }: ProjectsSectionProps) {
 
             <div
               ref={listRef}
-              role="listbox"
+              role="group"
               aria-label="Repositories"
               className="flex flex-col gap-gutter-sm lg:max-h-[720px] lg:overflow-y-auto lg:pr-gutter-xs"
             >
@@ -470,8 +482,7 @@ export function ProjectsSection({ onLayoutChange }: ProjectsSectionProps) {
                   <button
                     key={repo.id}
                     type="button"
-                    role="option"
-                    aria-selected={isSelected}
+                    aria-pressed={isSelected}
                     data-flip-id={`repo-${repo.id}`}
                     onClick={() => handleSelectRepo(repo)}
                     className={`repo-index-item w-full text-left bg-surface-container border rounded-none p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change ${

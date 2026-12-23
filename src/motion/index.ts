@@ -1,5 +1,5 @@
 export { AlgorithmicNameReveal } from './AlgorithmicNameReveal';
-export { BootSequence } from './BootSequence';
+export { BOOT_STORAGE_KEY, BootSequence } from './BootSequence';
 export { DecodeText } from './DecodeText';
 export { Flip, gsap, ScrollTrigger, ensureGsapPlugins } from './gsap';
 export { PanelTransition } from './PanelTransition';

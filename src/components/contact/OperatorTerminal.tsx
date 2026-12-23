@@ -28,12 +28,27 @@ interface OperatorTerminalProps {
 }
 
 export async function copyEmailToClipboard(): Promise<boolean> {
-  if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
-    return false;
+  if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      return true;
+    } catch {
+      // Fall through to legacy textarea fallback
+    }
   }
+  if (typeof document === 'undefined') return false;
   try {
-    await navigator.clipboard.writeText(PROFILE.email);
-    return true;
+    const textarea = document.createElement('textarea');
+    textarea.value = PROFILE.email;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    document.body.appendChild(textarea);
+    textarea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    return ok;
   } catch {
     return false;
   }

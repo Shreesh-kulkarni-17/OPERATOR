@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import {
+  BOOT_STORAGE_KEY,
   BootSequence,
   ScrollTrigger,
   useActiveSection,
@@ -39,7 +40,7 @@ export function AppShell() {
   const [bootDone, setBootDone] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     try {
-      return window.sessionStorage.getItem('operator_boot_complete') === '1';
+      return window.sessionStorage.getItem(BOOT_STORAGE_KEY) === '1';
     } catch {
       return true;
     }
