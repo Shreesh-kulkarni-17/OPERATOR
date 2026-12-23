@@ -3,52 +3,90 @@ import { BuilderCursor, type CursorColor } from './BuilderCursor';
 import { FigmaBox } from './FigmaBox';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
-const BOOT_STORAGE_KEY = 'operator_boot_complete';
-const TOTAL_DURATION_MS = 3000;
+const BOOT_STORAGE_KEY = 'operator_boot_v2_complete';
+const TOTAL_DURATION_MS = 3200;
 
 interface RectBox {
+  id: string;
   left: number;
   top: number;
   width: number;
   height: number;
+  showSize?: boolean;
 }
 
 interface CursorSpec {
   id: string;
   color: CursorColor;
-  /** Angle (radians) around the central SK seed at t = 0 */
   ringAngle: number;
-  /** Target viewport normalized [x, y] during wireframe & resolve */
-  target: [number, number];
-  /** Final scatter normalized [x, y] */
-  end: [number, number];
 }
 
 const CURSORS: readonly CursorSpec[] = [
-  { id: 'layout', color: '#3B82F6', ringAngle: 0.0, target: [0.18, 0.06], end: [0.12, 0.14] },
-  { id: 'grid', color: '#22C55E', ringAngle: 0.4, target: [0.82, 0.06], end: [0.88, 0.16] },
-  { id: 'type', color: '#B7F36B', ringAngle: 0.8, target: [0.38, 0.34], end: [0.28, 0.36] },
-  { id: 'tokens', color: '#06B6D4', ringAngle: 1.2, target: [0.62, 0.32], end: [0.68, 0.34] },
-  { id: 'hero', color: '#F97316', ringAngle: 1.6, target: [0.22, 0.52], end: [0.16, 0.56] },
-  { id: 'cta', color: '#EC4899', ringAngle: 2.0, target: [0.34, 0.72], end: [0.24, 0.76] },
-  { id: 'svg', color: '#A855F7', ringAngle: 2.4, target: [0.76, 0.62], end: [0.84, 0.68] },
-  { id: 'nodes', color: '#B7F36B', ringAngle: 2.8, target: [0.64, 0.76], end: [0.72, 0.82] },
-  { id: 'nav', color: '#3B82F6', ringAngle: 3.2, target: [0.52, 0.06], end: [0.54, 0.1] },
-  { id: 'dom', color: '#EF4444', ringAngle: 3.6, target: [0.14, 0.28], end: [0.08, 0.26] },
-  { id: 'css', color: '#06B6D4', ringAngle: 4.0, target: [0.46, 0.54], end: [0.42, 0.58] },
-  { id: 'frame', color: '#22C55E', ringAngle: 4.4, target: [0.86, 0.44], end: [0.9, 0.42] },
-  { id: 'api', color: '#F97316', ringAngle: 4.8, target: [0.56, 0.64], end: [0.58, 0.7] },
-  { id: 'mesh', color: '#A855F7', ringAngle: 5.2, target: [0.26, 0.84], end: [0.18, 0.88] },
-  { id: 'core', color: '#EC4899', ringAngle: 5.6, target: [0.7, 0.26], end: [0.76, 0.22] },
-  { id: 'sync', color: '#B7F36B', ringAngle: 6.0, target: [0.48, 0.84], end: [0.5, 0.9] },
+  { id: 'nav', color: '#3B82F6', ringAngle: (0 / 16) * Math.PI * 2 },
+  { id: 'grid', color: '#22C55E', ringAngle: (1 / 16) * Math.PI * 2 },
+  { id: 'type', color: '#B7F36B', ringAngle: (2 / 16) * Math.PI * 2 },
+  { id: 'color', color: '#06B6D4', ringAngle: (3 / 16) * Math.PI * 2 },
+  { id: 'hero', color: '#F97316', ringAngle: (4 / 16) * Math.PI * 2 },
+  { id: 'cta', color: '#EC4899', ringAngle: (5 / 16) * Math.PI * 2 },
+  { id: 'svg', color: '#A855F7', ringAngle: (6 / 16) * Math.PI * 2 },
+  { id: 'node', color: '#B7F36B', ringAngle: (7 / 16) * Math.PI * 2 },
+  { id: 'box', color: '#3B82F6', ringAngle: (8 / 16) * Math.PI * 2 },
+  { id: 'dom', color: '#EF4444', ringAngle: (9 / 16) * Math.PI * 2 },
+  { id: 'css', color: '#06B6D4', ringAngle: (10 / 16) * Math.PI * 2 },
+  { id: 'ui', color: '#22C55E', ringAngle: (11 / 16) * Math.PI * 2 },
+  { id: 'api', color: '#F97316', ringAngle: (12 / 16) * Math.PI * 2 },
+  { id: 'mesh', color: '#A855F7', ringAngle: (13 / 16) * Math.PI * 2 },
+  { id: 'core', color: '#EC4899', ringAngle: (14 / 16) * Math.PI * 2 },
+  { id: 'sync', color: '#B7F36B', ringAngle: (15 / 16) * Math.PI * 2 },
 ] as const;
 
-function measureBox(selector: string): RectBox | null {
-  const el = document.querySelector(selector);
-  if (!el) return null;
-  const r = el.getBoundingClientRect();
-  if (r.width <= 0 || r.height <= 0) return null;
-  return { left: r.left, top: r.top, width: r.width, height: r.height };
+function scanHeroBoxes(): RectBox[] {
+  const vh = window.innerHeight || 800;
+  const selectors = [
+    'header a',
+    'header button',
+    '#about h1',
+    '#about h2',
+    '#about p',
+    '#about a',
+    '#about button',
+    '#about .hero-badge-row > *',
+    '#about .bg-surface-container',
+  ];
+
+  const seen: RectBox[] = [];
+  let idx = 0;
+
+  for (const el of document.querySelectorAll(selectors.join(','))) {
+    const r = el.getBoundingClientRect();
+    // Skip hidden, off-screen, or tiny decorative elements (like 16x16 button icons)
+    if (r.width < 32 || r.height < 18) continue;
+    if (r.bottom < 0 || r.top > vh - 8) continue;
+    if (r.width > window.innerWidth * 0.98 && r.height > vh * 0.9) continue;
+
+    // Avoid exact duplicates
+    const dup = seen.some(
+      (b) =>
+        Math.abs(b.left - r.left) < 6 &&
+        Math.abs(b.top - r.top) < 6 &&
+        Math.abs(b.width - r.width) < 8 &&
+        Math.abs(b.height - r.height) < 8,
+    );
+    if (dup) continue;
+
+    seen.push({
+      id: `box-${idx++}`,
+      left: r.left,
+      top: r.top,
+      width: r.width,
+      height: r.height,
+      showSize: r.width >= 180 && r.height >= 36,
+    });
+
+    if (seen.length >= 20) break;
+  }
+
+  return seen;
 }
 
 function easeOutCubic(t: number): number {
@@ -61,10 +99,12 @@ interface BootSequenceProps {
 }
 
 /**
- * 16-cursor live self-building opener modeled after "Website That Builds Itself":
- * 0.0–0.65s: Centered SK seed badge ringed by 16 colorful Figma cursors on empty grid.
- * 0.65–1.85s: Cursors burst outward and drag #3B82F6 Figma bounding boxes around real DOM rects.
- * 1.85–3.0s: Real Hero & Navbar content snaps in inside active blue selection frames.
+ * Full-page Figma-style live assembly opener:
+ * 0.00–0.65s (seed): Centered SK seed badge ringed by 16 sleek cursors on clean dark grid.
+ * 0.65–1.95s (wireframe): Cursors fly to every visible Navbar & Hero element and draw
+ *                         luminous #60A5FA Figma wireframe boxes with W × H badges.
+ * 1.95–3.20s (resolve): Floating color-swatch picker clicks #B7F36B and real content
+ *                       snaps crisply inside the boxes before releasing cleanly.
  */
 export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProps) {
   const reducedMotion = usePrefersReducedMotion();
@@ -80,13 +120,8 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
 
   const [phase, setPhase] = useState<'seed' | 'wireframe' | 'resolve'>('seed');
   const [exiting, setExiting] = useState(false);
-  const [boxes, setBoxes] = useState<{
-    nav: RectBox | null;
-    heroTitle: RectBox | null;
-    heroBody: RectBox | null;
-    topology: RectBox | null;
-  }>({ nav: null, heroTitle: null, heroBody: null, topology: null });
-
+  const [boxes, setBoxes] = useState<RectBox[]>([]);
+  const boxesRef = useRef<RectBox[]>([]);
   const cursorRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -108,7 +143,7 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
     window.setTimeout(() => {
       setShouldRender(false);
       onComplete?.();
-    }, reducedMotion ? 0 : 240);
+    }, reducedMotion ? 0 : 260);
   }, [onComplete, reducedMotion]);
 
   useEffect(() => {
@@ -124,56 +159,51 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
 
     document.documentElement.dataset.buildPhase = 'seed';
 
-    // Measure actual DOM rects while invisible (seed phase keeps layout intact via opacity:0)
     const measureId = requestAnimationFrame(() => {
-      setBoxes({
-        nav: measureBox('header'),
-        heroTitle: measureBox('#about h1'),
-        heroBody: measureBox('#about p'),
-        topology: measureBox('#about svg'),
-      });
+      const measured = scanHeroBoxes();
+      boxesRef.current = measured;
+      setBoxes(measured);
     });
 
     const start = performance.now();
     let rafId: number | null = null;
 
     const tick = (now: number) => {
-      const elapsed = now - start;
-      const ratio = Math.min(1, elapsed / TOTAL_DURATION_MS);
-
+      const ratio = Math.min(1, (now - start) / TOTAL_DURATION_MS);
       const vw = window.innerWidth || 1280;
       const vh = window.innerHeight || 800;
       const cx = vw * 0.5;
       const cy = vh * 0.5;
-      const ringRadius = Math.min(vw, vh) * 0.14;
+      const ringRadius = Math.max(110, Math.min(vw, vh) * 0.22);
+      const liveBoxes = boxesRef.current;
 
       for (let i = 0; i < CURSORS.length; i++) {
         const el = cursorRefs.current[i];
         if (!el) continue;
         const spec = CURSORS[i];
+        const targetBox = liveBoxes.length > 0 ? liveBoxes[i % liveBoxes.length] : null;
+        const tx = targetBox ? targetBox.left + targetBox.width * ((i % 2 === 0) ? 0.92 : 0.12) : vw * (0.2 + (i % 4) * 0.2);
+        const ty = targetBox ? targetBox.top + targetBox.height * ((i % 3 === 0) ? 0.85 : 0.2) : vh * (0.2 + Math.floor(i / 4) * 0.2);
 
         let x: number;
         let y: number;
 
-        if (ratio < 0.22) {
-          // Stage 1: Tight ring orbiting/converging around centered SK seed
-          const t = ratio / 0.22;
-          const angle = spec.ringAngle + t * 0.35;
-          const r = ringRadius * (1.25 - 0.25 * t);
+        if (ratio < 0.2) {
+          const t = ratio / 0.2;
+          const angle = spec.ringAngle + t * 0.22;
+          const r = ringRadius * (1.18 - 0.18 * t);
           x = cx + Math.cos(angle) * r;
           y = cy + Math.sin(angle) * r;
         } else if (ratio < 0.62) {
-          // Stage 2: Burst outward to drag Figma bounding boxes
-          const t = easeOutCubic((ratio - 0.22) / 0.4);
-          const startX = cx + Math.cos(spec.ringAngle + 0.35) * ringRadius;
-          const startY = cy + Math.sin(spec.ringAngle + 0.35) * ringRadius;
-          x = startX + (spec.target[0] * vw - startX) * t;
-          y = startY + (spec.target[1] * vh - startY) * t;
+          const t = easeOutCubic((ratio - 0.2) / 0.42);
+          const sx = cx + Math.cos(spec.ringAngle + 0.22) * ringRadius;
+          const sy = cy + Math.sin(spec.ringAngle + 0.22) * ringRadius;
+          x = sx + (tx - sx) * t;
+          y = sy + (ty - sy) * t;
         } else {
-          // Stage 3: Adjust & settle across resolved Hero
-          const t = easeOutCubic((ratio - 0.62) / 0.38);
-          x = (spec.target[0] + (spec.end[0] - spec.target[0]) * t) * vw;
-          y = (spec.target[1] + (spec.end[1] - spec.target[1]) * t) * vh;
+          const t = (ratio - 0.62) / 0.38;
+          x = tx + Math.sin(t * Math.PI + i) * 18;
+          y = ty + Math.cos(t * Math.PI + i) * 12;
         }
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
@@ -194,7 +224,7 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
     const t2 = window.setTimeout(() => {
       setPhase('resolve');
       document.documentElement.dataset.buildPhase = 'resolve';
-    }, 1850);
+    }, 1950);
 
     const t3 = window.setTimeout(() => finish(), TOTAL_DURATION_MS);
 
@@ -210,15 +240,15 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
   useEffect(() => {
     if (!shouldRender) return;
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        finish();
-      }
+      if (e.key === 'Escape') finish();
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [shouldRender, finish]);
 
   if (!shouldRender) return null;
+
+  const h1Box = boxes.find((b) => b.width > 240 && b.height >= 44 && b.top > 80);
 
   return (
     <div
@@ -229,64 +259,51 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
         exiting ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Stage 1: Centered SK seed logo badge */}
+      {/* Stage 1: Centered SK seed badge */}
       {phase === 'seed' && (
         <div className="fixed inset-0 flex items-center justify-center">
-          <div className="w-12 h-12 bg-surface-container border-2 border-acid-lime flex items-center justify-center shadow-lg">
-            <span className="font-display text-lg font-bold text-acid-lime tracking-wider">
+          <div className="w-14 h-14 bg-surface-container border-2 border-acid-lime flex items-center justify-center shadow-[0_0_24px_rgba(183,243,107,0.28)]">
+            <span className="font-display text-xl font-bold text-acid-lime tracking-wider">
               SK
             </span>
           </div>
         </div>
       )}
 
-      {/* Stage 2 & 3: Bright #3B82F6 Figma bounding boxes with 4 corner handles */}
+      {/* Stage 2 & 3: Luminous Figma wireframe boxes around EVERY visible element */}
       {phase !== 'seed' && (
         <>
-          {boxes.nav && (
+          {boxes.map((box, i) => (
             <FigmaBox
-              left={boxes.nav.left}
-              top={boxes.nav.top}
-              width={boxes.nav.width}
-              height={boxes.nav.height}
-              label="header.navbar"
+              key={box.id}
+              left={box.left - 2}
+              top={box.top - 2}
+              width={box.width + 4}
+              height={box.height + 4}
+              showSize={box.showSize}
               wireframe={phase === 'wireframe'}
+              delayMs={i * 18}
             />
-          )}
-          {boxes.heroTitle && (
-            <FigmaBox
-              left={boxes.heroTitle.left - 6}
-              top={boxes.heroTitle.top - 4}
-              width={boxes.heroTitle.width + 12}
-              height={boxes.heroTitle.height + 8}
-              label="h1.operator-title"
-              wireframe={phase === 'wireframe'}
-            />
-          )}
-          {boxes.heroBody && (
-            <FigmaBox
-              left={boxes.heroBody.left - 4}
-              top={boxes.heroBody.top - 4}
-              width={boxes.heroBody.width + 8}
-              height={boxes.heroBody.height + 8}
-              label="p.profile-bio"
-              wireframe={phase === 'wireframe'}
-            />
-          )}
-          {boxes.topology && (
-            <FigmaBox
-              left={boxes.topology.left}
-              top={boxes.topology.top}
-              width={boxes.topology.width}
-              height={boxes.topology.height}
-              label="svg.topology-5node"
-              wireframe={phase === 'wireframe'}
-            />
+          ))}
+
+          {/* Floating compact 3-color swatch bar next to hero title (like reference video) */}
+          {phase === 'resolve' && h1Box && (
+            <div
+              className="fixed flex items-center gap-1.5 px-2 py-1.5 bg-[#111211]/95 border border-outline rounded-full shadow-lg"
+              style={{
+                left: Math.min(window.innerWidth - 110, h1Box.left + h1Box.width * 0.55),
+                top: Math.max(76, h1Box.top + h1Box.height - 8),
+              }}
+            >
+              <span className="w-3 h-3 rounded-full bg-acid-lime ring-2 ring-white inline-block" />
+              <span className="w-3 h-3 rounded-full bg-[#EC4899] inline-block" />
+              <span className="w-3 h-3 rounded-full bg-[#3B82F6] inline-block" />
+            </div>
           )}
         </>
       )}
 
-      {/* 16 Colorful Figma Multiplayer Cursors */}
+      {/* 16 Sleek Figma Multiplayer Cursors */}
       {CURSORS.map((cursor, index) => (
         <BuilderCursor
           key={cursor.id}

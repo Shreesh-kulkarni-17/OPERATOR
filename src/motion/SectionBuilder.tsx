@@ -11,29 +11,28 @@ interface SectionBuilderProps {
 }
 
 interface RectBox {
+  id: string;
   left: number;
   top: number;
   width: number;
   height: number;
+  showSize?: boolean;
 }
 
 const SECTION_CURSORS: readonly {
   id: string;
   color: CursorColor;
-  start: [number, number];
-  mid: [number, number];
-  end: [number, number];
 }[] = [
-  { id: 'header', color: '#3B82F6', start: [8, 8], mid: [36, 10], end: [68, 14] },
-  { id: 'grid', color: '#22C55E', start: [88, 12], mid: [62, 22], end: [28, 34] },
-  { id: 'data', color: '#B7F36B', start: [14, 72], mid: [44, 46], end: [76, 50] },
-  { id: 'tokens', color: '#06B6D4', start: [84, 68], mid: [58, 56], end: [32, 64] },
-  { id: 'bind', color: '#F97316', start: [50, 88], mid: [52, 42], end: [82, 26] },
-  { id: 'ui', color: '#EC4899', start: [24, 18], mid: [48, 28], end: [42, 44] },
-  { id: 'state', color: '#A855F7', start: [74, 24], mid: [70, 48], end: [62, 72] },
-  { id: 'dom', color: '#EF4444', start: [30, 62], mid: [20, 48], end: [18, 22] },
-  { id: 'css', color: '#3B82F6', start: [64, 82], mid: [78, 66], end: [52, 58] },
-  { id: 'sync', color: '#B7F36B', start: [42, 12], mid: [26, 74], end: [86, 42] },
+  { id: 'header', color: '#3B82F6' },
+  { id: 'grid', color: '#22C55E' },
+  { id: 'data', color: '#B7F36B' },
+  { id: 'tokens', color: '#06B6D4' },
+  { id: 'bind', color: '#F97316' },
+  { id: 'ui', color: '#EC4899' },
+  { id: 'state', color: '#A855F7' },
+  { id: 'dom', color: '#EF4444' },
+  { id: 'css', color: '#3B82F6' },
+  { id: 'sync', color: '#B7F36B' },
 ];
 
 const FINALE_SWARM: readonly {
@@ -62,15 +61,42 @@ const FINALE_SWARM: readonly {
   { id: 'op-16', color: '#B7F36B', x: 58, y: 24, dx: -8, dy: 7 },
 ];
 
-const BUILD_MS = 900;
-const SWARM_MS = 1200;
+const BUILD_MS = 950;
+const SWARM_MS = 1250;
+
+function scanSectionBoxes(root: HTMLElement): RectBox[] {
+  const vh = window.innerHeight || 800;
+  const results: RectBox[] = [];
+  let idx = 0;
+
+  for (const el of root.querySelectorAll('h2, .bg-surface-container, button, a')) {
+    const r = el.getBoundingClientRect();
+    if (r.width < 60 || r.height < 26) continue;
+    if (r.bottom < 0 || r.top > vh) continue;
+
+    const dup = results.some(
+      (b) => Math.abs(b.left - r.left) < 10 && Math.abs(b.top - r.top) < 10,
+    );
+    if (dup) continue;
+
+    results.push({
+      id: `sec-box-${idx++}`,
+      left: r.left,
+      top: r.top,
+      width: r.width,
+      height: Math.min(r.height, 340),
+      showSize: r.width >= 200 && r.height >= 40,
+    });
+    if (results.length >= 10) break;
+  }
+  return results;
+}
 
 /**
- * Wraps a portfolio section so it enters in Figma wireframe state and
- * constructs itself live with #3B82F6 selection boxes and multiplayer cursors on scroll.
+ * Wraps a portfolio section so scrolling into view triggers luminous
+ * #60A5FA Figma wireframe boxes + 10 colorful cursors assembling the section.
  */
 export function SectionBuilder({
-  label,
   replayTrigger = 0,
   isFinale = false,
   children,
@@ -79,14 +105,12 @@ export function SectionBuilder({
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const cursorRefs = useRef<(HTMLDivElement | null)[]>([]);
   const swarmRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const boxesRef = useRef<RectBox[]>([]);
 
   const [built, setBuilt] = useState<boolean>(reducedMotion);
   const [building, setBuilding] = useState<boolean>(false);
   const [swarming, setSwarming] = useState<boolean>(false);
-  const [boxes, setBoxes] = useState<{ header: RectBox | null; body: RectBox | null }>({
-    header: null,
-    body: null,
-  });
+  const [boxes, setBoxes] = useState<RectBox[]>([]);
 
   useEffect(() => {
     if (reducedMotion) {
@@ -126,45 +150,25 @@ export function SectionBuilder({
     const el = wrapperRef.current;
     if (!el) return;
 
-    const measure = () => {
-      const h2 = el.querySelector('h2');
-      const panel = el.querySelector('.bg-surface-container');
-      const hRect = h2?.getBoundingClientRect();
-      const pRect = panel?.getBoundingClientRect();
-      setBoxes({
-        header:
-          hRect && hRect.width > 0
-            ? { left: hRect.left - 4, top: hRect.top - 4, width: hRect.width + 8, height: hRect.height + 8 }
-            : null,
-        body:
-          pRect && pRect.width > 0
-            ? { left: pRect.left, top: pRect.top, width: pRect.width, height: Math.min(pRect.height, 420) }
-            : null,
-      });
-    };
-    measure();
+    const measured = scanSectionBoxes(el);
+    boxesRef.current = measured;
+    setBoxes(measured);
 
     const start = performance.now();
     let rafId: number | null = null;
 
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / BUILD_MS);
-      const rect = el.getBoundingClientRect();
-      const w = rect.width || window.innerWidth;
-      const h = Math.min(rect.height || 520, window.innerHeight * 0.85);
-      const baseTop = Math.max(72, rect.top);
+      const liveBoxes = boxesRef.current;
 
       for (let i = 0; i < SECTION_CURSORS.length; i++) {
         const node = cursorRefs.current[i];
         if (!node) continue;
-        const spec = SECTION_CURSORS[i];
-        const segT = t < 0.5 ? t * 2 : (t - 0.5) * 2;
-        const eased = segT * segT * (3 - 2 * segT);
-        const [from, to] = t < 0.5 ? [spec.start, spec.mid] : [spec.mid, spec.end];
-        const px = from[0] + (to[0] - from[0]) * eased;
-        const py = from[1] + (to[1] - from[1]) * eased;
-        const x = rect.left + (px / 100) * w;
-        const y = baseTop + (py / 100) * h;
+        const b = liveBoxes.length > 0 ? liveBoxes[i % liveBoxes.length] : null;
+        const baseX = b ? b.left + b.width * (i % 2 === 0 ? 0.15 : 0.85) : 160 + i * 70;
+        const baseY = b ? b.top + b.height * (i % 3 === 0 ? 0.2 : 0.8) : 240 + (i % 4) * 80;
+        const x = baseX + Math.sin(t * Math.PI + i) * 32;
+        const y = baseY + Math.cos(t * Math.PI + i) * 18;
         node.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       }
 
@@ -235,23 +239,17 @@ export function SectionBuilder({
           aria-hidden="true"
           className="fixed inset-0 pointer-events-none z-40 overflow-hidden"
         >
-          {boxes.header && (
+          {boxes.map((b, i) => (
             <FigmaBox
-              left={boxes.header.left}
-              top={boxes.header.top}
-              width={boxes.header.width}
-              height={boxes.header.height}
-              label={label}
+              key={b.id}
+              left={b.left}
+              top={b.top}
+              width={b.width}
+              height={b.height}
+              showSize={b.showSize}
+              delayMs={i * 20}
             />
-          )}
-          {boxes.body && (
-            <FigmaBox
-              left={boxes.body.left}
-              top={boxes.body.top}
-              width={boxes.body.width}
-              height={boxes.body.height}
-            />
-          )}
+          ))}
 
           {SECTION_CURSORS.map((cursor, index) => (
             <BuilderCursor
