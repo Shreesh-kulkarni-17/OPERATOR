@@ -55,9 +55,8 @@
 
 .soc-ambient-bg {
   background-image:
-    radial-gradient(60% 50% at 15% 18%, rgba(31, 55, 0, 0.24) 0%, transparent 70%),
-    radial-gradient(50% 45% at 85% 80%, rgba(183, 243, 107, 0.038) 0%, transparent 72%),
-    radial-gradient(45% 45% at 50% 50%, rgba(31, 55, 0, 0.1) 0%, transparent 75%);
+    radial-gradient(70% 60% at 50% 42%, rgba(25, 27, 25, 0.36) 0%, transparent 72%),
+    radial-gradient(45% 45% at 50% 50%, rgba(183, 243, 107, 0.015) 0%, transparent 75%);
 }
 
 @keyframes scanSweep {
@@ -146,4 +145,59 @@
   .animate-skeleton {
     animation: none !important;
   }
+}
+
+/* Live Self-Building Website Wireframe -> Styled States */
+html[data-build-phase='wireframe'] header,
+html[data-build-phase='wireframe'] #about .bg-surface-container,
+html[data-build-phase='wireframe'] #about .bg-surface-container-high,
+html[data-build-phase='wireframe'] #about .bg-acid-lime {
+  background-color: rgba(16, 17, 16, 0.2) !important;
+  border-color: rgba(232, 233, 227, 0.26) !important;
+  border-style: dashed !important;
+  color: rgba(232, 233, 227, 0.35) !important;
+}
+
+html[data-build-phase='wireframe'] #about h1,
+html[data-build-phase='wireframe'] #about p,
+html[data-build-phase='wireframe'] #about a,
+html[data-build-phase='wireframe'] #about button,
+html[data-build-phase='wireframe'] header nav {
+  opacity: 0.14;
+}
+
+html[data-build-phase='palette'] header,
+html[data-build-phase='palette'] #about .bg-surface-container,
+html[data-build-phase='palette'] #about .bg-surface-container-high,
+html[data-build-phase='palette'] #about .bg-acid-lime,
+html[data-build-phase='palette'] #about h1,
+html[data-build-phase='palette'] #about p,
+html[data-build-phase='palette'] #about a,
+html[data-build-phase='palette'] #about button,
+html[data-build-phase='palette'] header nav {
+  transition:
+    background-color 280ms var(--op-ease-standard),
+    border-color 280ms var(--op-ease-standard),
+    color 280ms var(--op-ease-standard),
+    opacity 240ms var(--op-ease-standard);
+}
+
+[data-section-built='false'] .bg-surface-container,
+[data-section-built='false'] .bg-surface-container-high {
+  background-color: rgba(16, 17, 16, 0.25) !important;
+  border-color: rgba(183, 243, 107, 0.28) !important;
+  border-style: dashed !important;
+}
+
+[data-section-built='false'] > * {
+  opacity: 0.14;
+}
+
+[data-section-built='true'] > *,
+[data-section-built='true'] .bg-surface-container,
+[data-section-built='true'] .bg-surface-container-high {
+  transition:
+    opacity 280ms var(--op-ease-standard),
+    background-color 280ms var(--op-ease-standard),
+    border-color 280ms var(--op-ease-standard);
 }

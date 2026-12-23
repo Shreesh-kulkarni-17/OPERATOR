@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import type { AppShellContext } from '@/components/layout/AppShell';
 import { AboutSection } from '@/components/sections/AboutSection';
+import { SectionBuilder } from '@/motion';
 
 const ProjectsSection = lazy(() =>
   import('@/components/sections/ProjectsSection').then((m) => ({
@@ -51,7 +52,7 @@ function SectionFallback({ id, label }: { id: string; label: string }) {
 
 /** Cohesive single-page scrolling OPERATOR portfolio experience. */
 export function PortfolioPage() {
-  const { scrollToSection, notifyLayoutSettled, replayBuild, bootDone } =
+  const { scrollToSection, notifyLayoutSettled, replayBuild, replayTrigger, bootDone } =
     useOutletContext<AppShellContext>();
 
   return (
@@ -62,29 +63,37 @@ export function PortfolioPage() {
         bootDone={bootDone}
       />
 
-      <Suspense fallback={<SectionFallback id="projects" label="Loading repositories" />}>
-        <LazyMountNotifier onMount={notifyLayoutSettled}>
-          <ProjectsSection onLayoutChange={notifyLayoutSettled} />
-        </LazyMountNotifier>
-      </Suspense>
+      <SectionBuilder label="02 // REPOSITORY INDEX" replayTrigger={replayTrigger}>
+        <Suspense fallback={<SectionFallback id="projects" label="Loading repositories" />}>
+          <LazyMountNotifier onMount={notifyLayoutSettled}>
+            <ProjectsSection onLayoutChange={notifyLayoutSettled} />
+          </LazyMountNotifier>
+        </Suspense>
+      </SectionBuilder>
 
-      <Suspense fallback={<SectionFallback id="arsenal" label="Loading arsenal" />}>
-        <LazyMountNotifier onMount={notifyLayoutSettled}>
-          <ArsenalSection />
-        </LazyMountNotifier>
-      </Suspense>
+      <SectionBuilder label="03 // TECHNICAL ARSENAL" replayTrigger={replayTrigger}>
+        <Suspense fallback={<SectionFallback id="arsenal" label="Loading arsenal" />}>
+          <LazyMountNotifier onMount={notifyLayoutSettled}>
+            <ArsenalSection />
+          </LazyMountNotifier>
+        </Suspense>
+      </SectionBuilder>
 
-      <Suspense fallback={<SectionFallback id="activity" label="Loading activity log" />}>
-        <LazyMountNotifier onMount={notifyLayoutSettled}>
-          <ActivitySection onNavigateSection={scrollToSection} />
-        </LazyMountNotifier>
-      </Suspense>
+      <SectionBuilder label="04 // ACTIVITY TRACE" replayTrigger={replayTrigger}>
+        <Suspense fallback={<SectionFallback id="activity" label="Loading activity log" />}>
+          <LazyMountNotifier onMount={notifyLayoutSettled}>
+            <ActivitySection onNavigateSection={scrollToSection} />
+          </LazyMountNotifier>
+        </Suspense>
+      </SectionBuilder>
 
-      <Suspense fallback={<SectionFallback id="contact" label="Loading contact terminal" />}>
-        <LazyMountNotifier onMount={notifyLayoutSettled}>
-          <ContactSection />
-        </LazyMountNotifier>
-      </Suspense>
+      <SectionBuilder label="05 // CONTACT TERMINAL" replayTrigger={replayTrigger}>
+        <Suspense fallback={<SectionFallback id="contact" label="Loading contact terminal" />}>
+          <LazyMountNotifier onMount={notifyLayoutSettled}>
+            <ContactSection />
+          </LazyMountNotifier>
+        </Suspense>
+      </SectionBuilder>
     </div>
   );
 }

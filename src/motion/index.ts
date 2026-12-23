@@ -4,6 +4,7 @@ export { DecodeText } from './DecodeText';
 export { Flip, gsap, ScrollTrigger, ensureGsapPlugins } from './gsap';
 export { PanelTransition } from './PanelTransition';
 export { Reveal, StaggerItem, TextReveal, type RevealDirection } from './Reveal';
+export { SectionBuilder } from './SectionBuilder';
 export {
   MOTION_DISTANCE,
   MOTION_DURATION,

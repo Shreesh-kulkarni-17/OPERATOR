@@ -19,6 +19,7 @@ export interface AppShellContext {
   scrollToSection: (id: SectionId) => void;
   notifyLayoutSettled: () => void;
   replayBuild: () => void;
+  replayTrigger: number;
   bootDone: boolean;
 }
 
@@ -179,12 +180,7 @@ export function AppShell() {
         Skip to content
       </a>
 
-      <div
-        aria-hidden={!bootDone}
-        className={`relative z-10 min-h-screen flex flex-col justify-between transition-opacity duration-300 ease-surface-enter ${
-          bootDone ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
+      <div className="relative z-10 min-h-screen flex flex-col justify-between">
         <Navbar
           activeSectionId={activeSectionId}
           onNavigateSection={scrollToSection}
@@ -201,6 +197,7 @@ export function AppShell() {
                   scrollToSection,
                   notifyLayoutSettled,
                   replayBuild,
+                  replayTrigger,
                   bootDone,
                 } satisfies AppShellContext
               }

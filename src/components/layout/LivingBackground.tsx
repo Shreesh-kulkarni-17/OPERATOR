@@ -30,49 +30,64 @@ float hash21(vec2 p) {
 
 void main() {
   vec2 frag = v_uv * u_resolution;
-  float cellSize = 64.0;
+  float majorSize = 80.0;
+  float minorSize = 20.0;
 
-  // Subtle scroll-linked vertical drift on the tactical grid
-  vec2 shifted = vec2(frag.x, frag.y + u_scroll * 140.0);
-  vec2 gridUv = fract(shifted / cellSize);
-  vec2 cellId = floor(shifted / cellSize);
+  // Subtle scroll-linked drift
+  vec2 shifted = vec2(frag.x, frag.y + u_scroll * 110.0);
+  vec2 majorUv = fract(shifted / majorSize);
+  vec2 minorUv = fract(shifted / minorSize);
+  vec2 cellId = floor(shifted / majorSize);
 
-  float lineX = smoothstep(1.2, 0.0, min(gridUv.x, 1.0 - gridUv.x) * cellSize);
-  float lineY = smoothstep(1.2, 0.0, min(gridUv.y, 1.0 - gridUv.y) * cellSize);
-  float gridLine = max(lineX, lineY);
+  // Crisp 1px architectural blueprint lines
+  float lineX = smoothstep(1.0, 0.0, min(majorUv.x, 1.0 - majorUv.x) * majorSize);
+  float lineY = smoothstep(1.0, 0.0, min(majorUv.y, 1.0 - majorUv.y) * majorSize);
+  float majorGrid = max(lineX, lineY);
 
-  // Intersection node pulse
-  vec2 cornerDist = min(gridUv, 1.0 - gridUv) * cellSize;
-  float nodeDist = length(cornerDist);
-  float nodeMask = smoothstep(2.4, 0.4, nodeDist);
+  // Subtle 20px micro-dot matrix
+  vec2 minorCenter = (minorUv - 0.5) * minorSize;
+  float microDot = smoothstep(1.1, 0.2, length(minorCenter));
+
+  // Precision '+' registration crosshairs at major intersections
+  vec2 crossOffset = abs(majorUv - 0.5) * majorSize;
+  float crossArmX = step(crossOffset.y, 0.7) * step(crossOffset.x, 4.0);
+  float crossArmY = step(crossOffset.x, 0.7) * step(crossOffset.y, 4.0);
+  float crosshair = max(crossArmX, crossArmY);
+
   float cellRand = hash21(cellId);
-  float nodePulse = 0.5 + 0.5 * sin(u_time * 1.15 + cellRand * 18.0 + u_scroll * 4.0);
-  float activeNode = nodeMask * smoothstep(0.62, 0.98, cellRand) * nodePulse;
+  float pulse = 0.5 + 0.5 * sin(u_time * 1.4 + cellRand * 24.0);
+  float activeCross = crosshair * smoothstep(0.76, 0.99, cellRand) * pulse;
 
-  // Ambient SOC radial depth
-  float amb1 = exp(-length(v_uv - vec2(0.18, 0.80)) * 2.6);
-  float amb2 = exp(-length(v_uv - vec2(0.84, 0.22)) * 2.9);
+  // Clean obsidian radial vignette (zero muddy green haze)
+  float centerDist = length(v_uv - vec2(0.5, 0.42));
+  float vignette = smoothstep(0.95, 0.15, centerDist);
 
-  // Scroll-coupled horizontal telemetry sweep
-  float sweepY = fract(u_time * 0.055 + u_scroll * 0.65);
-  float sweepBand = exp(-abs(v_uv.y - (1.0 - sweepY)) * 18.0) * (0.35 + u_velocity * 0.65);
+  // Scroll-coupled thin precision scanline
+  float sweepY = fract(u_time * 0.045 + u_scroll * 0.55);
+  float sweepBand = exp(-abs(v_uv.y - (1.0 - sweepY)) * 42.0) * (0.25 + u_velocity * 0.75);
 
-  // Pointer proximity field
-  float pointerDist = length((v_uv - u_pointer) * vec2(u_resolution.x / max(u_resolution.y, 1.0), 1.0));
-  float pointerGlow = u_pointerActive * exp(-pointerDist * 4.8);
+  // Fine-pointer architectural spotlight
+  float aspect = u_resolution.x / max(u_resolution.y, 1.0);
+  float pointerDist = length((v_uv - u_pointer) * vec2(aspect, 1.0));
+  float pointerGlow = u_pointerActive * exp(-pointerDist * 5.2);
 
-  vec3 base = vec3(0.0627, 0.0667, 0.0627);       // #101110
-  vec3 gridCol = vec3(0.188, 0.192, 0.184);       // #30312F
-  vec3 mutedGreen = vec3(0.122, 0.216, 0.0);      // #1F3700
+  // Subtle film micro-grain so dark surfaces look crisp
+  float grain = (hash21(frag + fract(u_time) * 13.7) - 0.5) * 0.014;
+
+  vec3 deepBg = vec3(0.051, 0.055, 0.051);        // #0D0E0D
+  vec3 midBg = vec3(0.068, 0.072, 0.068);         // #111211
+  vec3 gridCol = vec3(0.135, 0.142, 0.135);       // Crisp subtle #222422
+  vec3 dotCol = vec3(0.165, 0.172, 0.165);
   vec3 acidLime = vec3(0.718, 0.953, 0.420);      // #B7F36B
 
-  vec3 col = base;
-  col += mutedGreen * (amb1 * 0.34 + amb2 * 0.22);
-  col += gridCol * gridLine * (0.28 + pointerGlow * 0.35 + u_velocity * 0.14);
-  col += acidLime * activeNode * (0.28 + u_velocity * 0.25);
-  col += acidLime * gridLine * pointerGlow * 0.26;
-  col += acidLime * sweepBand * 0.045;
-  col += acidLime * pointerGlow * 0.055;
+  vec3 col = mix(deepBg, midBg, vignette);
+  col += gridCol * majorGrid * (0.36 + pointerGlow * 0.45);
+  col += dotCol * microDot * (0.14 + pointerGlow * 0.24);
+  col += acidLime * activeCross * (0.22 + u_velocity * 0.25);
+  col += acidLime * majorGrid * pointerGlow * 0.22;
+  col += acidLime * crosshair * pointerGlow * 0.35;
+  col += acidLime * sweepBand * 0.04;
+  col += grain;
 
   outColor = vec4(col, 1.0);
 }`;
