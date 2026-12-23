@@ -87,7 +87,7 @@ export function PortfolioPage() {
         </Suspense>
       </SectionBuilder>
 
-      <SectionBuilder label="05 // CONTACT TERMINAL" replayTrigger={replayTrigger}>
+      <SectionBuilder label="05 // CONTACT TERMINAL" replayTrigger={replayTrigger} isFinale>
         <Suspense fallback={<SectionFallback id="contact" label="Loading contact terminal" />}>
           <LazyMountNotifier onMount={notifyLayoutSettled}>
             <ContactSection />

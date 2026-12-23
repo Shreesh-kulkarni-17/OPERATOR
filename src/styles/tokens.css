@@ -148,56 +148,65 @@
 }
 
 /* Live Self-Building Website Wireframe -> Styled States */
+html[data-build-phase='seed'] header,
+html[data-build-phase='seed'] main,
+html[data-build-phase='seed'] footer {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
 html[data-build-phase='wireframe'] header,
 html[data-build-phase='wireframe'] #about .bg-surface-container,
 html[data-build-phase='wireframe'] #about .bg-surface-container-high,
 html[data-build-phase='wireframe'] #about .bg-acid-lime {
-  background-color: rgba(16, 17, 16, 0.2) !important;
-  border-color: rgba(232, 233, 227, 0.26) !important;
-  border-style: dashed !important;
-  color: rgba(232, 233, 227, 0.35) !important;
+  background-color: rgba(59, 130, 246, 0.06) !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  color: transparent !important;
 }
 
 html[data-build-phase='wireframe'] #about h1,
 html[data-build-phase='wireframe'] #about p,
 html[data-build-phase='wireframe'] #about a,
 html[data-build-phase='wireframe'] #about button,
-html[data-build-phase='wireframe'] header nav {
-  opacity: 0.14;
+html[data-build-phase='wireframe'] #about svg,
+html[data-build-phase='wireframe'] header nav,
+html[data-build-phase='wireframe'] header a {
+  opacity: 0.04;
 }
 
-html[data-build-phase='palette'] header,
-html[data-build-phase='palette'] #about .bg-surface-container,
-html[data-build-phase='palette'] #about .bg-surface-container-high,
-html[data-build-phase='palette'] #about .bg-acid-lime,
-html[data-build-phase='palette'] #about h1,
-html[data-build-phase='palette'] #about p,
-html[data-build-phase='palette'] #about a,
-html[data-build-phase='palette'] #about button,
-html[data-build-phase='palette'] header nav {
+html[data-build-phase='resolve'] header,
+html[data-build-phase='resolve'] #about .bg-surface-container,
+html[data-build-phase='resolve'] #about .bg-surface-container-high,
+html[data-build-phase='resolve'] #about .bg-acid-lime,
+html[data-build-phase='resolve'] #about h1,
+html[data-build-phase='resolve'] #about p,
+html[data-build-phase='resolve'] #about a,
+html[data-build-phase='resolve'] #about button,
+html[data-build-phase='resolve'] #about svg,
+html[data-build-phase='resolve'] header nav,
+html[data-build-phase='resolve'] header a {
   transition:
-    background-color 280ms var(--op-ease-standard),
-    border-color 280ms var(--op-ease-standard),
-    color 280ms var(--op-ease-standard),
-    opacity 240ms var(--op-ease-standard);
+    background-color 220ms var(--op-ease-standard),
+    border-color 220ms var(--op-ease-standard),
+    color 220ms var(--op-ease-standard),
+    opacity 220ms var(--op-ease-standard);
 }
 
 [data-section-built='false'] .bg-surface-container,
 [data-section-built='false'] .bg-surface-container-high {
-  background-color: rgba(16, 17, 16, 0.25) !important;
-  border-color: rgba(183, 243, 107, 0.28) !important;
-  border-style: dashed !important;
+  background-color: rgba(59, 130, 246, 0.06) !important;
+  border-color: rgba(59, 130, 246, 0.4) !important;
 }
 
 [data-section-built='false'] > * {
-  opacity: 0.14;
+  opacity: 0.06;
 }
 
 [data-section-built='true'] > *,
 [data-section-built='true'] .bg-surface-container,
 [data-section-built='true'] .bg-surface-container-high {
   transition:
-    opacity 280ms var(--op-ease-standard),
-    background-color 280ms var(--op-ease-standard),
-    border-color 280ms var(--op-ease-standard);
+    opacity 240ms var(--op-ease-standard),
+    background-color 240ms var(--op-ease-standard),
+    border-color 240ms var(--op-ease-standard);
 }

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BuilderCursor } from './BuilderCursor';
+import { BuilderCursor, type CursorColor } from './BuilderCursor';
+import { FigmaBox } from './FigmaBox';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 const BOOT_STORAGE_KEY = 'operator_boot_complete';
-const TOTAL_DURATION_MS = 2650;
+const TOTAL_DURATION_MS = 3000;
 
 interface RectBox {
   left: number;
@@ -12,38 +13,35 @@ interface RectBox {
   height: number;
 }
 
-interface CursorRole {
+interface CursorSpec {
   id: string;
-  accent?: boolean;
-  /** Waypoints normalized [0..1] in viewport, or snapped to measured rects */
-  waypoints: readonly [number, number][];
+  color: CursorColor;
+  /** Angle (radians) around the central SK seed at t = 0 */
+  ringAngle: number;
+  /** Target viewport normalized [x, y] during wireframe & resolve */
+  target: [number, number];
+  /** Final scatter normalized [x, y] */
+  end: [number, number];
 }
 
-const DEFAULT_CURSORS: readonly CursorRole[] = [
-  { id: 'OP-01 // SHELL', accent: true, waypoints: [[0.06, 0.08], [0.5, 0.06], [0.9, 0.08], [0.16, 0.36], [0.14, 0.24]] },
-  { id: 'OP-02 // GRID', waypoints: [[0.92, 0.14], [0.82, 0.22], [0.5, 0.52], [0.84, 0.62], [0.74, 0.48]] },
-  { id: 'OP-03 // PALETTE', accent: true, waypoints: [[0.82, 0.84], [0.72, 0.3], [0.68, 0.28], [0.56, 0.36], [0.48, 0.44]] },
-  { id: 'OP-04 // TYPE', accent: true, waypoints: [[0.14, 0.82], [0.18, 0.34], [0.42, 0.34], [0.36, 0.42], [0.28, 0.4]] },
-  { id: 'OP-05 // NODES', waypoints: [[0.78, 0.88], [0.68, 0.66], [0.54, 0.68], [0.62, 0.72], [0.58, 0.62]] },
-  { id: 'OP-06 // NAV', waypoints: [[0.22, 0.18], [0.36, 0.05], [0.62, 0.05], [0.78, 0.05], [0.66, 0.09]] },
-  { id: 'OP-07', waypoints: [[0.08, 0.52], [0.22, 0.48], [0.32, 0.58], [0.24, 0.66], [0.18, 0.54]] },
-  { id: 'OP-08', accent: true, waypoints: [[0.94, 0.48], [0.76, 0.52], [0.66, 0.58], [0.74, 0.68], [0.82, 0.56]] },
-  { id: 'OP-09', waypoints: [[0.32, 0.9], [0.38, 0.74], [0.46, 0.64], [0.42, 0.52], [0.34, 0.48]] },
-  { id: 'OP-10', waypoints: [[0.64, 0.12], [0.58, 0.24], [0.48, 0.28], [0.54, 0.44], [0.62, 0.36]] },
-  { id: 'OP-11', accent: true, waypoints: [[0.18, 0.68], [0.28, 0.62], [0.38, 0.72], [0.48, 0.7], [0.44, 0.58]] },
-  { id: 'OP-12', waypoints: [[0.86, 0.3], [0.74, 0.38], [0.64, 0.44], [0.52, 0.5], [0.6, 0.46]] },
+const CURSORS: readonly CursorSpec[] = [
+  { id: 'layout', color: '#3B82F6', ringAngle: 0.0, target: [0.18, 0.06], end: [0.12, 0.14] },
+  { id: 'grid', color: '#22C55E', ringAngle: 0.4, target: [0.82, 0.06], end: [0.88, 0.16] },
+  { id: 'type', color: '#B7F36B', ringAngle: 0.8, target: [0.38, 0.34], end: [0.28, 0.36] },
+  { id: 'tokens', color: '#06B6D4', ringAngle: 1.2, target: [0.62, 0.32], end: [0.68, 0.34] },
+  { id: 'hero', color: '#F97316', ringAngle: 1.6, target: [0.22, 0.52], end: [0.16, 0.56] },
+  { id: 'cta', color: '#EC4899', ringAngle: 2.0, target: [0.34, 0.72], end: [0.24, 0.76] },
+  { id: 'svg', color: '#A855F7', ringAngle: 2.4, target: [0.76, 0.62], end: [0.84, 0.68] },
+  { id: 'nodes', color: '#B7F36B', ringAngle: 2.8, target: [0.64, 0.76], end: [0.72, 0.82] },
+  { id: 'nav', color: '#3B82F6', ringAngle: 3.2, target: [0.52, 0.06], end: [0.54, 0.1] },
+  { id: 'dom', color: '#EF4444', ringAngle: 3.6, target: [0.14, 0.28], end: [0.08, 0.26] },
+  { id: 'css', color: '#06B6D4', ringAngle: 4.0, target: [0.46, 0.54], end: [0.42, 0.58] },
+  { id: 'frame', color: '#22C55E', ringAngle: 4.4, target: [0.86, 0.44], end: [0.9, 0.42] },
+  { id: 'api', color: '#F97316', ringAngle: 4.8, target: [0.56, 0.64], end: [0.58, 0.7] },
+  { id: 'mesh', color: '#A855F7', ringAngle: 5.2, target: [0.26, 0.84], end: [0.18, 0.88] },
+  { id: 'core', color: '#EC4899', ringAngle: 5.6, target: [0.7, 0.26], end: [0.76, 0.22] },
+  { id: 'sync', color: '#B7F36B', ringAngle: 6.0, target: [0.48, 0.84], end: [0.5, 0.9] },
 ] as const;
-
-function sampleWaypoints(waypoints: readonly [number, number][], t: number): [number, number] {
-  const segments = waypoints.length - 1;
-  const scaled = Math.min(0.9999, Math.max(0, t)) * segments;
-  const idx = Math.floor(scaled);
-  const localT = scaled - idx;
-  const eased = localT * localT * (3 - 2 * localT);
-  const [x0, y0] = waypoints[idx];
-  const [x1, y1] = waypoints[idx + 1];
-  return [x0 + (x1 - x0) * eased, y0 + (y1 - y0) * eased];
-}
 
 function measureBox(selector: string): RectBox | null {
   const el = document.querySelector(selector);
@@ -53,17 +51,20 @@ function measureBox(selector: string): RectBox | null {
   return { left: r.left, top: r.top, width: r.width, height: r.height };
 }
 
+function easeOutCubic(t: number): number {
+  return 1 - Math.pow(1 - t, 3);
+}
+
 interface BootSequenceProps {
   replayTrigger?: number;
   onComplete?: () => void;
 }
 
 /**
- * Live self-building website opener.
- * Operates directly over the real Navbar & Hero DOM (no opaque modal):
- * cursors measure and draw selection frames around real elements,
- * pick the OPERATOR color palette to snap CSS from wireframe -> styled,
- * and hand off seamlessly to the live interactive site.
+ * 16-cursor live self-building opener modeled after "Website That Builds Itself":
+ * 0.0–0.65s: Centered SK seed badge ringed by 16 colorful Figma cursors on empty grid.
+ * 0.65–1.85s: Cursors burst outward and drag #3B82F6 Figma bounding boxes around real DOM rects.
+ * 1.85–3.0s: Real Hero & Navbar content snaps in inside active blue selection frames.
  */
 export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProps) {
   const reducedMotion = usePrefersReducedMotion();
@@ -77,21 +78,21 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
     }
   });
 
-  const [stage, setStage] = useState<0 | 1 | 2>(0);
+  const [phase, setPhase] = useState<'seed' | 'wireframe' | 'resolve'>('seed');
   const [exiting, setExiting] = useState(false);
   const [boxes, setBoxes] = useState<{
     nav: RectBox | null;
     heroTitle: RectBox | null;
-    workbench: RectBox | null;
-  }>({ nav: null, heroTitle: null, workbench: null });
+    heroBody: RectBox | null;
+    topology: RectBox | null;
+  }>({ nav: null, heroTitle: null, heroBody: null, topology: null });
 
   const cursorRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const progressRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (replayTrigger > 0) {
       setExiting(false);
-      setStage(0);
+      setPhase('seed');
       setShouldRender(true);
     }
   }, [replayTrigger]);
@@ -107,7 +108,7 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
     window.setTimeout(() => {
       setShouldRender(false);
       onComplete?.();
-    }, reducedMotion ? 0 : 260);
+    }, reducedMotion ? 0 : 240);
   }, [onComplete, reducedMotion]);
 
   useEffect(() => {
@@ -121,14 +122,15 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
       return;
     }
 
-    document.documentElement.dataset.buildPhase = 'wireframe';
+    document.documentElement.dataset.buildPhase = 'seed';
 
-    // Measure actual DOM targets on next frame so selection boxes align with real elements
+    // Measure actual DOM rects while invisible (seed phase keeps layout intact via opacity:0)
     const measureId = requestAnimationFrame(() => {
       setBoxes({
         nav: measureBox('header'),
         heroTitle: measureBox('#about h1'),
-        workbench: measureBox('#about .bg-surface-container'),
+        heroBody: measureBox('#about p'),
+        topology: measureBox('#about svg'),
       });
     });
 
@@ -136,20 +138,45 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
     let rafId: number | null = null;
 
     const tick = (now: number) => {
-      const ratio = Math.min(1, (now - start) / TOTAL_DURATION_MS);
-
-      if (progressRef.current) {
-        progressRef.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      }
+      const elapsed = now - start;
+      const ratio = Math.min(1, elapsed / TOTAL_DURATION_MS);
 
       const vw = window.innerWidth || 1280;
       const vh = window.innerHeight || 800;
+      const cx = vw * 0.5;
+      const cy = vh * 0.5;
+      const ringRadius = Math.min(vw, vh) * 0.14;
 
-      for (let i = 0; i < DEFAULT_CURSORS.length; i++) {
+      for (let i = 0; i < CURSORS.length; i++) {
         const el = cursorRefs.current[i];
         if (!el) continue;
-        const [nx, ny] = sampleWaypoints(DEFAULT_CURSORS[i].waypoints, ratio);
-        el.style.transform = `translate3d(${(nx * vw).toFixed(1)}px, ${(ny * vh).toFixed(1)}px, 0)`;
+        const spec = CURSORS[i];
+
+        let x: number;
+        let y: number;
+
+        if (ratio < 0.22) {
+          // Stage 1: Tight ring orbiting/converging around centered SK seed
+          const t = ratio / 0.22;
+          const angle = spec.ringAngle + t * 0.35;
+          const r = ringRadius * (1.25 - 0.25 * t);
+          x = cx + Math.cos(angle) * r;
+          y = cy + Math.sin(angle) * r;
+        } else if (ratio < 0.62) {
+          // Stage 2: Burst outward to drag Figma bounding boxes
+          const t = easeOutCubic((ratio - 0.22) / 0.4);
+          const startX = cx + Math.cos(spec.ringAngle + 0.35) * ringRadius;
+          const startY = cy + Math.sin(spec.ringAngle + 0.35) * ringRadius;
+          x = startX + (spec.target[0] * vw - startX) * t;
+          y = startY + (spec.target[1] * vh - startY) * t;
+        } else {
+          // Stage 3: Adjust & settle across resolved Hero
+          const t = easeOutCubic((ratio - 0.62) / 0.38);
+          x = (spec.target[0] + (spec.end[0] - spec.target[0]) * t) * vw;
+          y = (spec.target[1] + (spec.end[1] - spec.target[1]) * t) * vh;
+        }
+
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       }
 
       if (ratio < 1) {
@@ -160,12 +187,13 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
     rafId = requestAnimationFrame(tick);
 
     const t1 = window.setTimeout(() => {
-      setStage(1);
-      document.documentElement.dataset.buildPhase = 'palette';
-    }, 1050);
+      setPhase('wireframe');
+      document.documentElement.dataset.buildPhase = 'wireframe';
+    }, 650);
 
     const t2 = window.setTimeout(() => {
-      setStage(2);
+      setPhase('resolve');
+      document.documentElement.dataset.buildPhase = 'resolve';
     }, 1850);
 
     const t3 = window.setTimeout(() => finish(), TOTAL_DURATION_MS);
@@ -192,123 +220,92 @@ export function BootSequence({ replayTrigger = 0, onComplete }: BootSequenceProp
 
   if (!shouldRender) return null;
 
-  const stageLabel =
-    stage === 0
-      ? '01 // DRAWING LIVE WIREFRAME'
-      : stage === 1
-        ? '02 // APPLYING #B7F36B PALETTE'
-        : '03 // SNAPPING OPERATOR UI';
-
   return (
     <div
       role="status"
       aria-live="polite"
-      aria-label="Building OPERATOR interface"
+      aria-label="Assembling OPERATOR live interface"
       className={`fixed inset-0 z-50 pointer-events-none overflow-hidden transition-opacity duration-200 ${
         exiting ? 'opacity-0' : 'opacity-100'
       }`}
     >
-      {/* Top 2px live build progress hairline */}
-      <div
-        ref={progressRef}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-acid-lime origin-left z-50"
-        style={{ transform: 'scaleX(0)' }}
-      />
-
-      {/* Real-DOM selection bounding boxes */}
-      {boxes.nav && (
-        <div
-          className="fixed border border-acid-lime/70 transition-opacity duration-200"
-          style={{
-            left: boxes.nav.left,
-            top: boxes.nav.top,
-            width: boxes.nav.width,
-            height: boxes.nav.height,
-          }}
-        >
-          <span className="absolute -bottom-4 left-2 px-1 bg-acid-lime text-on-acid-lime font-label text-[9px] uppercase">
-            NAVBAR · {Math.round(boxes.nav.width)}×{Math.round(boxes.nav.height)}
-          </span>
+      {/* Stage 1: Centered SK seed logo badge */}
+      {phase === 'seed' && (
+        <div className="fixed inset-0 flex items-center justify-center">
+          <div className="w-12 h-12 bg-surface-container border-2 border-acid-lime flex items-center justify-center shadow-lg">
+            <span className="font-display text-lg font-bold text-acid-lime tracking-wider">
+              SK
+            </span>
+          </div>
         </div>
       )}
 
-      {boxes.heroTitle && (
-        <div
-          className={`fixed border transition-all duration-200 ${
-            stage >= 1 ? 'border-acid-lime' : 'border-primary-text/50 border-dashed'
-          }`}
-          style={{
-            left: boxes.heroTitle.left - 6,
-            top: boxes.heroTitle.top - 4,
-            width: boxes.heroTitle.width + 12,
-            height: boxes.heroTitle.height + 8,
-          }}
-        >
-          <span className="absolute -top-4 left-0 px-1 bg-surface-container border border-acid-lime text-acid-lime font-label text-[9px] uppercase">
-            H1 // DISPLAY · {Math.round(boxes.heroTitle.width)}×{Math.round(boxes.heroTitle.height)}
-          </span>
-        </div>
+      {/* Stage 2 & 3: Bright #3B82F6 Figma bounding boxes with 4 corner handles */}
+      {phase !== 'seed' && (
+        <>
+          {boxes.nav && (
+            <FigmaBox
+              left={boxes.nav.left}
+              top={boxes.nav.top}
+              width={boxes.nav.width}
+              height={boxes.nav.height}
+              label="header.navbar"
+              wireframe={phase === 'wireframe'}
+            />
+          )}
+          {boxes.heroTitle && (
+            <FigmaBox
+              left={boxes.heroTitle.left - 6}
+              top={boxes.heroTitle.top - 4}
+              width={boxes.heroTitle.width + 12}
+              height={boxes.heroTitle.height + 8}
+              label="h1.operator-title"
+              wireframe={phase === 'wireframe'}
+            />
+          )}
+          {boxes.heroBody && (
+            <FigmaBox
+              left={boxes.heroBody.left - 4}
+              top={boxes.heroBody.top - 4}
+              width={boxes.heroBody.width + 8}
+              height={boxes.heroBody.height + 8}
+              label="p.profile-bio"
+              wireframe={phase === 'wireframe'}
+            />
+          )}
+          {boxes.topology && (
+            <FigmaBox
+              left={boxes.topology.left}
+              top={boxes.topology.top}
+              width={boxes.topology.width}
+              height={boxes.topology.height}
+              label="svg.topology-5node"
+              wireframe={phase === 'wireframe'}
+            />
+          )}
+        </>
       )}
 
-      {boxes.workbench && (
-        <div
-          className={`fixed border transition-all duration-200 ${
-            stage >= 2 ? 'border-acid-lime/80' : 'border-outline/70 border-dashed'
-          }`}
-          style={{
-            left: boxes.workbench.left,
-            top: boxes.workbench.top,
-            width: boxes.workbench.width,
-            height: boxes.workbench.height,
-          }}
-        >
-          <span className="absolute -top-4 right-0 px-1 bg-surface-container border border-outline-variant text-secondary-text font-label text-[9px] uppercase">
-            TOPOLOGY · {Math.round(boxes.workbench.width)}×{Math.round(boxes.workbench.height)}
-          </span>
-        </div>
-      )}
-
-      {/* Floating Palette Picker triggered by OP-03 */}
-      <div
-        className={`fixed top-20 right-6 md:right-12 bg-surface-container border px-3 py-2 flex items-center gap-2 transition-all duration-200 ${
-          stage >= 1 ? 'border-acid-lime scale-100 opacity-100' : 'border-outline-variant scale-95 opacity-85'
-        }`}
-      >
-        <span className="font-label text-[10px] text-secondary-text uppercase">THEME</span>
-        <span className="w-3.5 h-3.5 bg-background border border-outline inline-block" />
-        <span className="w-3.5 h-3.5 bg-surface-container-high border border-outline inline-block" />
-        <span
-          className={`w-3.5 h-3.5 bg-acid-lime inline-block transition-transform duration-150 ${
-            stage >= 1 ? 'scale-125 ring-1 ring-primary-text' : 'scale-100'
-          }`}
-        />
-        <span className="w-3.5 h-3.5 bg-primary-text inline-block" />
-      </div>
-
-      {/* Live 12 collaborative builder cursors */}
-      {DEFAULT_CURSORS.map((cursor, index) => (
+      {/* 16 Colorful Figma Multiplayer Cursors */}
+      {CURSORS.map((cursor, index) => (
         <BuilderCursor
           key={cursor.id}
           ref={(el) => {
             cursorRefs.current[index] = el;
           }}
           label={cursor.id}
-          accent={cursor.accent}
+          color={cursor.color}
         />
       ))}
 
-      {/* Compact bottom-right status & skip pill */}
-      <div className="fixed bottom-5 right-5 pointer-events-auto bg-surface-container/95 border border-outline-variant px-3 py-1.5 flex items-center gap-3">
-        <span className="w-2 h-2 bg-acid-lime inline-block" />
-        <span className="font-label text-label-sm text-acid-lime uppercase">{stageLabel}</span>
-        <button
-          type="button"
-          onClick={finish}
-          className="px-2 py-0.5 border border-outline-variant font-label text-label-sm text-secondary-text hover:text-acid-lime hover:border-acid-lime uppercase transition-colors"
-        >
-          [ESC] SKIP
-        </button>
-      </div>
+      {/* Subtle bottom-right skip control */}
+      <button
+        type="button"
+        onClick={finish}
+        className="fixed bottom-4 right-4 pointer-events-auto px-2.5 py-1 bg-surface-container/90 border border-outline-variant font-label text-[10px] text-secondary-text hover:text-acid-lime hover:border-acid-lime uppercase transition-colors"
+      >
+        [ESC] SKIP
+      </button>
     </div>
   );
 }
