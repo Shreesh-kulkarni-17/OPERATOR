@@ -18,6 +18,7 @@ import { Navbar } from './Navbar';
 export interface AppShellContext {
   scrollToSection: (id: SectionId) => void;
   notifyLayoutSettled: () => void;
+  replayBuild: () => void;
   bootDone: boolean;
 }
 
@@ -42,6 +43,12 @@ export function AppShell() {
       return true;
     }
   });
+  const [replayTrigger, setReplayTrigger] = useState(0);
+
+  const replayBuild = useCallback(() => {
+    setBootDone(false);
+    setReplayTrigger((c) => c + 1);
+  }, []);
 
   const [layoutVersion, setLayoutVersion] = useState(0);
   const activeSection = useActiveSection({
@@ -159,7 +166,10 @@ export function AppShell() {
 
   return (
     <div className="relative min-h-screen flex flex-col justify-between bg-background text-on-background">
-      <BootSequence onComplete={() => setBootDone(true)} />
+      <BootSequence
+        replayTrigger={replayTrigger}
+        onComplete={() => setBootDone(true)}
+      />
       <LivingBackground />
 
       <a
@@ -190,6 +200,7 @@ export function AppShell() {
                 {
                   scrollToSection,
                   notifyLayoutSettled,
+                  replayBuild,
                   bootDone,
                 } satisfies AppShellContext
               }

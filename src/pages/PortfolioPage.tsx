@@ -51,12 +51,16 @@ function SectionFallback({ id, label }: { id: string; label: string }) {
 
 /** Cohesive single-page scrolling OPERATOR portfolio experience. */
 export function PortfolioPage() {
-  const { scrollToSection, notifyLayoutSettled, bootDone } =
+  const { scrollToSection, notifyLayoutSettled, replayBuild, bootDone } =
     useOutletContext<AppShellContext>();
 
   return (
     <div className="flex flex-col">
-      <AboutSection onNavigateSection={scrollToSection} bootDone={bootDone} />
+      <AboutSection
+        onNavigateSection={scrollToSection}
+        onReplayBuild={replayBuild}
+        bootDone={bootDone}
+      />
 
       <Suspense fallback={<SectionFallback id="projects" label="Loading repositories" />}>
         <LazyMountNotifier onMount={notifyLayoutSettled}>

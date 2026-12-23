@@ -22,6 +22,7 @@ import type { SectionId } from '@/types/navigation';
 
 interface AboutSectionProps {
   onNavigateSection: (sectionId: SectionId) => void;
+  onReplayBuild?: () => void;
   bootDone: boolean;
 }
 
@@ -29,7 +30,11 @@ interface AboutSectionProps {
  * Section 01: Pinned GSAP Launchpad + Algorithmic Name Reveal +
  * Interactive Signal & Architecture Workbench (no quiz/gating).
  */
-export function AboutSection({ onNavigateSection, bootDone }: AboutSectionProps) {
+export function AboutSection({
+  onNavigateSection,
+  onReplayBuild,
+  bootDone,
+}: AboutSectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const heroLayerRef = useRef<HTMLDivElement | null>(null);
@@ -290,6 +295,16 @@ export function AboutSection({ onNavigateSection, bootDone }: AboutSectionProps)
             >
               [REPLAY DECRYPT]
             </button>
+            {onReplayBuild && (
+              <button
+                type="button"
+                onClick={onReplayBuild}
+                className="px-gutter-sm py-gutter-xs bg-surface-container border border-outline-variant font-label text-label-sm text-acid-lime hover:border-acid-lime uppercase transition-colors duration-state-change"
+                title="Replay multi-cursor self-building animation"
+              >
+                [REPLAY BUILD]
+              </button>
+            )}
           </div>
 
           <div className="flex flex-col items-center gap-gutter-md">
